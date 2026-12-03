@@ -12,7 +12,7 @@ description: Use the iMBrace CLI (@imbrace/cli, command `imbrace`) from a termin
 ```bash
 npm install -g @imbrace/cli
 imbrace --version
-imbrace update            # self-update (v0.6.8+)
+imbrace update            # self-update (v0.6.8+); only when the developer asks
 ```
 
 Prefer letting the developer sign in interactively in their own terminal: `imbrace login` asks for the method

@@ -71,8 +71,9 @@ API key fallback.
 - **Cursor**, in `.cursor/mcp.json` or `~/.cursor/mcp.json`:
   `{"mcpServers":{"imbrace":{"url":"https://app-gatewayv2.imbrace.co/mcp"}}}`; Cursor then offers to sign in
   to the server.
-- **Clients with stdio only**: bridge with `npx -y mcp-remote https://app-gatewayv2.imbrace.co/mcp`, which opens
-  the browser sign-in.
+- **Clients with stdio only**: they need a stdio-to-HTTP bridge, such as the `mcp-remote` npm package, pointed at
+  `https://app-gatewayv2.imbrace.co/mcp`; it opens the browser sign-in. Installing a bridge is the developer's
+  choice: suggest it, do not install it yourself.
 - **No URL at all**: the CLI runs a local stdio server from a saved profile: `imbrace mcp` (see `imbrace-cli`).
 
 Then test with a read: "List my iMBrace boards" should call a tool such as `listBoards`.
@@ -86,7 +87,7 @@ themselves. Never ask for the key in the chat, never print it, and never write i
 - Claude Code: `claude mcp add --transport http imbrace https://app-gatewayv2.imbrace.co/mcp --header "Authorization: Bearer $IMBRACE_API_KEY"`
 - Codex CLI: add `bearer_token_env_var = "IMBRACE_API_KEY"` under `[mcp_servers.imbrace]`.
 - Cursor: `"headers": {"Authorization": "Bearer ${env:IMBRACE_API_KEY}"}` in the server entry.
-- stdio bridge: `npx -y mcp-remote <url> --header "Authorization: Bearer $IMBRACE_API_KEY"`.
+- stdio bridge: pass the same `Authorization: Bearer $IMBRACE_API_KEY` header in the bridge's own header option.
 
 A static `Authorization` header turns off the client's OAuth flow, and an empty key is rejected with 401, so
 use one method per connection.

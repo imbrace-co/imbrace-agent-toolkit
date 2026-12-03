@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "imbrace",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Work with your iMBrace organization from ChatGPT: CRM data boards, contacts and conversations, workflows (FlowOps) and AI agents, through the iMBrace hosted MCP server with OAuth sign-in. Includes skills for building on iMBrace with the SDK, CLI and MCP.",
   "author": {
     "name": "iMBrace Limited",
