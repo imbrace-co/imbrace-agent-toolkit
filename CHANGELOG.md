@@ -2,11 +2,13 @@
 
 ## 0.3.5
 
-- `imbrace-vibe-code` skill: the vibe-code guide is now in the skill itself. The skill no longer tells the agent to
-  download https://engineer.imbrace.co/skill.md and follow it, and no longer runs the CLI through `npx ...@latest`:
-  the agent asks the developer before installing `imbrace-vibe-code`. Apps are described at their current address,
-  `<dashboard>/<org>/<app>/`. The Claude plugin directory does not accept plugins that follow instructions fetched
-  at run time.
+- `imbrace-vibe-code` skill: no longer tells the agent to download https://engineer.imbrace.co/skill.md and follow
+  it, or to run the CLI through `npx ...@latest`. It keeps the rules that hold for every CLI version (browser
+  sign-in, never choosing an iMBrace or approving for the developer, relative URLs, Hono and function contracts, data
+  on boards, runtime limits, verify and troubleshooting) and leaves commands and steps to the installed CLI: its
+  `--help`, the guide inside the package and the project files `create` writes. The agent asks before installing
+  `imbrace-vibe-code`. Apps are described at their current address, `<dashboard>/<org>/<app>/`. The Claude plugin
+  directory does not accept plugins that follow instructions fetched at run time.
 - `imbrace-mcp` skill: stdio clients are pointed to a bridge such as `mcp-remote` that the developer installs, instead
   of an `npx -y` command. `imbrace-cli` skill: `imbrace update` only when the developer asks.
 - Plugin README (Network and data): engineer.imbrace.co is documentation only; vibe-code apps are served on the
