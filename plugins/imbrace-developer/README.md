@@ -23,7 +23,7 @@ Inside a session: `/plugin marketplace add imbrace-co/imbrace-agent-toolkit`, th
 | `imbrace-mcp` | Connect the hosted MCP server in any client; OAuth sign-in, API key fallback |
 | `imbrace-cli` | Install, sign in and script the `imbrace` CLI; run `imbrace mcp` locally |
 | `imbrace-build-agents-workflows` | AI agent + streaming chat, workflows, knowledge hubs, CRM boards end to end |
-| `imbrace-vibe-code` | Build, deploy and host a full app on iMBrace (follows https://engineer.imbrace.co/skill.md) |
+| `imbrace-vibe-code` | Build, deploy and host a full app on iMBrace with the `imbrace-vibe-code` CLI |
 
 Skills load on their own when your request matches, for example *"Help me get started with iMBrace"*.
 
@@ -121,9 +121,9 @@ only these services, and only when you (or your agent, with your approval) run t
 |---|---|
 | iMBrace API gateway: `https://app-gatewayv2.imbrace.co` (production), `https://app-gateway.sandbox.imbrace.co` (sandbox), or your on-premise gateway | SDK and CLI calls, and MCP servers you add for other environments |
 | iMBrace sign-in: `https://auth.imbrace.co` (or your environment's) | OAuth sign-in for the MCP server and the CLI |
-| `https://engineer.imbrace.co` | Documentation, and the vibe-code guide (`/skill.md`) the `imbrace-vibe-code` skill reads |
-| `https://<app>.vibe.<env>.imbrace.co` | Apps you build and deploy on iMBrace with the vibe-code CLI |
-| npm (`registry.npmjs.org`) and PyPI (`pypi.org`) | Installing `@imbrace/sdk`, `@imbrace/cli` and the Python `imbrace` package |
+| `https://engineer.imbrace.co` | Documentation links for you to read; the skills do not fetch it |
+| Your iMBrace dashboard host (`https://cloud.imbrace.co`, `https://webapp.sandbox.imbrace.co` or your own), path `/<org>/<app>/` | Apps you build and deploy on iMBrace with the `imbrace-vibe-code` CLI |
+| npm (`registry.npmjs.org`) and PyPI (`pypi.org`) | Installing `@imbrace/sdk`, `@imbrace/cli`, `imbrace-vibe-code` and the Python `imbrace` package, when you choose to |
 
 **Credentials.** The plugin stores no credential. Sign-in uses OAuth. If you choose an API key instead, you set
 `IMBRACE_API_KEY` yourself, and the skills send it only to the iMBrace gateway you chose.
