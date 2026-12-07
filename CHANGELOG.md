@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.6
 
 - `imbrace-get-started` and `imbrace-sdk` skills: iMBrace Cloud is `env: "cloud"` in the SDK (the default since
   TypeScript 1.10.0 / Python 1.7.0); `stable` and `prodv2` are named as older aliases, and the CLI's `stable` is
