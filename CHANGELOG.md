@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- `imbrace-get-started` and `imbrace-sdk` skills: iMBrace Cloud is `env: "cloud"` in the SDK (the default since
+  TypeScript 1.10.0 / Python 1.7.0); `stable` and `prodv2` are named as older aliases, and the CLI's `stable` is
+  mapped to it. The environment table lists each dashboard host. `imbrace-get-started` names both browser sign-in
+  paths (MCP OAuth and `imbrace-vibe-code login`), in line with engineer.imbrace.co, its llms.txt and /skill.md.
+- Plugin README (Network and data): the sandbox dashboard is `sandbox.imbrace.co` (`webapp.sandbox.imbrace.co`
+  redirects there); the browser sign-in is used by the MCP server and `imbrace-vibe-code login`, not the `imbrace` CLI.
+
 ## 0.3.5
 
 - `imbrace-vibe-code` skill: no longer tells the agent to download https://engineer.imbrace.co/skill.md and follow
