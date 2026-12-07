@@ -120,9 +120,9 @@ only these services, and only when you (or your agent, with your approval) run t
 | Service | Used for |
 |---|---|
 | iMBrace API gateway: `https://app-gatewayv2.imbrace.co` (production), `https://app-gateway.sandbox.imbrace.co` (sandbox), or your on-premise gateway | SDK and CLI calls, and MCP servers you add for other environments |
-| iMBrace sign-in: `https://auth.imbrace.co` (or your environment's) | OAuth sign-in for the MCP server and the CLI |
+| iMBrace sign-in: `https://auth.imbrace.co` (or your environment's) | Browser sign-in for the MCP server (OAuth) and for `imbrace-vibe-code login` |
 | `https://engineer.imbrace.co` | Documentation links for you to read; the skills do not fetch it |
-| Your iMBrace dashboard host (`https://cloud.imbrace.co`, `https://webapp.sandbox.imbrace.co` or your own), path `/<org>/<app>/` | Apps you build and deploy on iMBrace with the `imbrace-vibe-code` CLI |
+| Your iMBrace dashboard host (`https://cloud.imbrace.co`, `https://sandbox.imbrace.co` or your own), path `/<org>/<app>/` | Apps you build and deploy on iMBrace with the `imbrace-vibe-code` CLI |
 | npm (`registry.npmjs.org`) and PyPI (`pypi.org`) | Installing `@imbrace/sdk`, `@imbrace/cli`, `imbrace-vibe-code` and the Python `imbrace` package, when you choose to |
 
 **Credentials.** The plugin stores no credential. Sign-in uses OAuth. If you choose an API key instead, you set

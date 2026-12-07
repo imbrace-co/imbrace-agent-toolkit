@@ -14,12 +14,15 @@ Ask the developer, in one message, and wait for the answers:
 
 1. **Which environment?** Do not pick one yourself.
 
-   | Environment | Gateway | Use when |
-   |---|---|---|
-   | `stable` | `https://app-gatewayv2.imbrace.co` | production |
-   | `sandbox` | `https://app-gateway.sandbox.imbrace.co` | integration testing |
-   | `develop` | `https://app-gateway.dev.imbrace.co` | iMBrace internal only (needs VPN) |
-   | on-premise | ask for their gateway address | company's own iMBrace |
+   | Environment | SDK `env` / CLI `--env` | Gateway | Dashboard | Use when |
+   |---|---|---|---|---|
+   | iMBrace Cloud | `cloud` / `stable` | `https://app-gatewayv2.imbrace.co` | `https://cloud.imbrace.co` | production |
+   | iMBrace Sandbox | `sandbox` / `sandbox` | `https://app-gateway.sandbox.imbrace.co` | `https://sandbox.imbrace.co` | trying things out, integration testing |
+   | develop | `develop` / `develop` | `https://app-gateway.dev.imbrace.co` | `https://webapp.dev.imbrace.co` | iMBrace internal only (needs VPN) |
+   | on-premise | `baseUrl` / `--base-url` | ask for their gateway address | | company's own iMBrace |
+
+   The SDK calls iMBrace Cloud `cloud` from TypeScript 1.10.0 / Python 1.7.0; `stable` and `prodv2` are older
+   names for the same gateway and still work. The CLI only knows `stable`.
 
 2. **What are they building?** Use it to pick a path:
 
@@ -37,9 +40,11 @@ Ask the developer, in one message, and wait for the answers:
   It is shown only once. Use it for backends, scripts and CI.
 - **Access token** (`acc_...`, per user): from OTP login (`client.requestOtp` → `client.loginWithOtp` →
   `client.selectOrganization`). Use it when each end-user signs in to an app you build.
-- **MCP only**: where the gateway has OAuth enabled (rolling out; on-premise gateways may not have it), the hosted
-  MCP server also accepts a browser sign-in with no key at all; otherwise use the API key (see
-  `imbrace-mcp`).
+- **Browser sign-in, no key to copy** (two paths only):
+  - **MCP**: where the gateway has OAuth enabled (iMBrace Cloud and Sandbox; on-premise gateways may not have it),
+    the hosted MCP server accepts a browser sign-in; otherwise use the API key (see `imbrace-mcp`).
+  - **Vibe coding**: `imbrace-vibe-code login` prints a sign-in link and stores an org API key for the developer
+    (see `imbrace-vibe-code`). Never ask for a key or a password on this path.
 
 Rules for credentials:
 - Ask the developer to put the key in an environment variable or `.env` file themselves (for example
@@ -91,7 +96,7 @@ with ImbraceClient(
     print(f"Connected. {len(boards.get('data', []))} board(s).")
 ```
 
-Use the environment the developer chose (`env="stable"` is the default). An empty list is fine: it means no
+Use the environment the developer chose (`env="cloud"`, iMBrace Cloud, is the default). An empty list is fine: it means no
 boards yet. A 401/403 means a wrong, expired or wrong-environment key.
 
 ## 4. Next step

@@ -24,11 +24,11 @@ import { ImbraceClient } from "@imbrace/sdk";
 const client = new ImbraceClient({
   apiKey: process.env.IMBRACE_API_KEY,
   organizationId: process.env.IMBRACE_ORGANIZATION_ID, // recommended; required for chat-ai, AI agent chat, document AI
-  env: "stable", // "stable" (default) | "sandbox" | "develop"
+  env: "cloud", // "cloud" (default) | "sandbox" | "develop"; "stable"/"prodv2" = older names for "cloud"
 });
 
 // App where each user signs in: their acc_... access token (OTP login, see below)
-const userClient = new ImbraceClient({ accessToken: token, env: "stable" });
+const userClient = new ImbraceClient({ accessToken: token, env: "cloud" });
 ```
 
 ```python
@@ -38,7 +38,7 @@ from imbrace import ImbraceClient
 with ImbraceClient(
     api_key=os.environ["IMBRACE_API_KEY"],
     organization_id=os.environ.get("IMBRACE_ORGANIZATION_ID"),
-    env="stable",
+    env="cloud",
 ) as client:
     me = client.platform.get_me()
 ```
