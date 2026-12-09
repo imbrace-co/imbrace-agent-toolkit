@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.7
+
+- OpenAI plugin (ChatGPT) package: the listing, capabilities and release notes say ChatGPT lists and reads workflows
+  and their runs; it no longer claims to trigger them (the hosted MCP server no longer offers tools that run or edit a
+  workflow, or that take or return a channel or connection secret). Developer name is iMBrace Inc, the business
+  verified on the OpenAI platform; the Codex skills package names it too.
+- `server.json` and a GitHub Actions workflow publish the hosted MCP server to the official MCP Registry as
+  `io.github.imbrace-co/imbrace` (tag `mcp-registry-v<version>`, GitHub OIDC, no secrets).
+- No change to the Claude Code plugin or its skills.
+
 ## 0.3.6
 
 - `imbrace-get-started` and `imbrace-sdk` skills: iMBrace Cloud is `env: "cloud"` in the SDK (the default since
