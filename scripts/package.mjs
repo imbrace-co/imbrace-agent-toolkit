@@ -85,8 +85,10 @@ const OPENAI_CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Bus
     }
     // Without a requested scope the authorization server grants imbrace.read only and the consent screen offers
     // nothing else; asking for all three lets the person untick write and delete there.
-    check(JSON.stringify(auth.defaultScopes) === JSON.stringify(["imbrace.read", "imbrace.write", "imbrace.delete"]),
-      "openai/mcp: auth.defaultScopes must ask for imbrace.read, imbrace.write and imbrace.delete");
+    for (const field of ["baseScopes", "defaultScopes"]) {
+      check(JSON.stringify(auth[field]) === JSON.stringify(["imbrace.read", "imbrace.write", "imbrace.delete"]),
+        `openai/mcp: auth.${field} must ask for imbrace.read, imbrace.write and imbrace.delete`);
+    }
   }
 }
 

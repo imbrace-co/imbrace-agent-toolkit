@@ -3,7 +3,7 @@
 ## 0.3.9
 
 - OpenAI plugin (ChatGPT) package: `mcp.json` asks for `imbrace.read`, `imbrace.write` and `imbrace.delete`
-  (`defaultScopes`). Since the package names its OAuth endpoints, ChatGPT sends only the scopes the package lists;
+  (`baseScopes` and `defaultScopes`). Since the package names its OAuth endpoints, ChatGPT sends only the scopes the package lists;
   with none, the authorization server granted read only and the consent screen offered nothing else. The person
   still unticks create/change and delete there. `scripts/package.mjs` checks it.
 - No change to the Claude Code plugin or its skills.
