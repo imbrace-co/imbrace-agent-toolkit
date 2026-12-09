@@ -83,6 +83,10 @@ const OPENAI_CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Bus
       ["tokenUrl", "https://auth.imbrace.co/token"], ["registrationUrl", "https://auth.imbrace.co/register"]]) {
       check(auth[field] === url, `openai/mcp: auth.${field} must be ${url} (production authorization server)`);
     }
+    // Without a requested scope the authorization server grants imbrace.read only and the consent screen offers
+    // nothing else; asking for all three lets the person untick write and delete there.
+    check(JSON.stringify(auth.defaultScopes) === JSON.stringify(["imbrace.read", "imbrace.write", "imbrace.delete"]),
+      "openai/mcp: auth.defaultScopes must ask for imbrace.read, imbrace.write and imbrace.delete");
   }
 }
 

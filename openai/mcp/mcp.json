@@ -11,6 +11,7 @@
             "authorizationUrl": "https://auth.imbrace.co/authorize",
             "tokenUrl": "https://auth.imbrace.co/token",
             "registrationUrl": "https://auth.imbrace.co/register",
+            "defaultScopes": ["imbrace.read", "imbrace.write", "imbrace.delete"],
             "client": { "mode": "dcr" }
           }
         }
