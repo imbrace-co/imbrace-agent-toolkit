@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.imbrace-co/imbrace",
+  "title": "iMBrace",
+  "description": "iMBrace CRM data boards, contacts, conversations, workflows and AI agents, with OAuth sign-in.",
+  "version": "1.0.0",
+  "websiteUrl": "https://engineer.imbrace.co/mcp/overview/",
+  "repository": {
+    "url": "https://github.com/imbrace-co/imbrace-agent-toolkit",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app-gatewayv2.imbrace.co/mcp"
+    }
+  ]
+}
