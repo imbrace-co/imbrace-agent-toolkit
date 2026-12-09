@@ -75,8 +75,14 @@ const OPENAI_CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Bus
   for (const s of servers) {
     check(s.type === "streamable-http" && s.url === "https://app-gatewayv2.imbrace.co/mcp", "openai/mcp: production streamable-http URL");
     check(!s.headers || Object.keys(s.headers).length === 0, "openai/mcp: no server headers (public submission rejects them)");
-    const client = s.extensions?.["com.openai"]?.auth?.client ?? {};
+    const auth = s.extensions?.["com.openai"]?.auth ?? {};
+    const client = auth.client ?? {};
     check(client.mode === "dcr" && !client.clientId && !client.clientSecret, "openai/mcp: OAuth DCR with no client credentials");
+    // The upload check (mcp_auth_incomplete) wants the endpoints in the ZIP even though the server publishes them.
+    for (const [field, url] of [["authorizationUrl", "https://auth.imbrace.co/authorize"],
+      ["tokenUrl", "https://auth.imbrace.co/token"], ["registrationUrl", "https://auth.imbrace.co/register"]]) {
+      check(auth[field] === url, `openai/mcp: auth.${field} must be ${url} (production authorization server)`);
+    }
   }
 }
 

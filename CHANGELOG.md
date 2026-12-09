@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.8
+
+- OpenAI plugin (ChatGPT) package: `mcp.json` names the production authorization, token and registration endpoints
+  (`auth.imbrace.co`) next to the dynamic client registration mode. The OpenAI upload check now requires them in
+  the package even though the server publishes them in its OAuth metadata; `scripts/package.mjs` checks them.
+- No change to the Claude Code plugin or its skills.
+
 ## 0.3.7
 
 - OpenAI plugin (ChatGPT) package: the listing, capabilities and release notes say ChatGPT lists and reads workflows
