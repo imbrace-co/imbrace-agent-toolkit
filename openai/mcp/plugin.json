@@ -4,7 +4,7 @@
   "version": "0.3.6",
   "description": "Work with your iMBrace organization from ChatGPT: CRM data boards, contacts and conversations, workflows (FlowOps) and AI agents, through the iMBrace hosted MCP server with OAuth sign-in. Includes skills for building on iMBrace with the SDK, CLI and MCP.",
   "author": {
-    "name": "iMBrace Limited",
+    "name": "iMBrace Inc",
     "url": "https://engineer.imbrace.co"
   },
   "homepage": "https://engineer.imbrace.co/mcp/overview/",
@@ -17,7 +17,7 @@
         "displayName": "iMBrace",
         "shortDescription": "Your CRM, workflows and agents",
         "longDescription": "Connect ChatGPT to your iMBrace organization, the customer-engagement platform for CRM data boards, conversations, workflows and AI agents.\n\nSign in with your iMBrace account, pick the organization, and choose what ChatGPT may do: read only, or also create and change, or also delete. ChatGPT then works with that organization's data, with your own permissions:\n\n- Data boards: list boards and fields, search and read records, add and update records.\n- Contacts and conversations: find contacts, read conversation history, reply and assign.\n- Workflows (FlowOps): list flows and their runs, and read a flow. ChatGPT does not run or edit workflows.\n- AI agents: list your organization's agents and ask one to answer a question or do a task. An agent that wants to change data first asks you to approve each action.\n\nThe plugin also includes skills for developers building on iMBrace with the TypeScript and Python SDKs, the CLI and the hosted MCP server.\n\nAccess is limited to the organizations your iMBrace account belongs to, and to what your organization's plan includes. Documentation: https://engineer.imbrace.co/mcp/overview/",
-        "developerName": "iMBrace Limited",
+        "developerName": "iMBrace Inc",
         "category": "Business & Operations",
         "capabilities": [
           "Search and read CRM data boards",
