@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- The Claude Code plugin and its marketplace name iMBrace Inc as author and owner, the same publisher as the OpenAI
+  plugin and Codex packages. The plugin README says iMBrace Inc operates the MCP server.
+- No change to the skills or the MCP tools.
+
 ## 1.0.0
 
 - First stable release. The Claude Code plugin, the OpenAI plugin (ChatGPT) package, the Codex skills package and the

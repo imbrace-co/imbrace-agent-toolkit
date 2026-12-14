@@ -2,12 +2,12 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "imbrace-developer-tools",
   "owner": {
-    "name": "iMBrace Limited",
+    "name": "iMBrace Inc",
     "url": "https://engineer.imbrace.co"
   },
   "metadata": {
     "description": "Official iMBrace plugins for building on the iMBrace platform with AI coding agents.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {

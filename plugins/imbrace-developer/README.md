@@ -132,7 +132,7 @@ only these services, and only when you (or your agent, with your approval) run t
 to (for example boards, contacts and conversations, which can include personal data). iMBrace keeps them in your
 account. Everything runs as your iMBrace user, under the
 [iMBrace privacy policy](https://www.imbrace.co/privacy-policy/) and
-[terms](https://www.imbrace.co/terms-and-conditions/). iMBrace Limited operates the MCP server and the services
+[terms](https://www.imbrace.co/terms-and-conditions/). iMBrace Inc operates the MCP server and the services
 above, except npm and PyPI.
 
 ## Support
