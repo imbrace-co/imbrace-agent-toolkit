@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release. The Claude Code plugin, the OpenAI plugin (ChatGPT) package, the Codex skills package and the
+  official MCP Registry entry (`server.json`) all carry version 1.0.0. All of them point at the production hosted MCP
+  server (`https://app-gatewayv2.imbrace.co/mcp`) and its OAuth authorization server (`https://auth.imbrace.co`).
+- Includes the 0.3.9 change below. No change to the skills or the MCP tools since 0.3.8.
+
+## 0.3.9
+
+- OpenAI plugin (ChatGPT) package: `mcp.json` asks for `imbrace.read`, `imbrace.write` and `imbrace.delete`
+  (`baseScopes` and `defaultScopes`). Since the package names its OAuth endpoints, ChatGPT sends only the scopes the package lists;
+  with none, the authorization server granted read only and the consent screen offered nothing else. The person
+  still unticks create/change and delete there. `scripts/package.mjs` checks it.
+- No change to the Claude Code plugin or its skills.
+
 ## 0.3.8
 
 - OpenAI plugin (ChatGPT) package: `mcp.json` names the production authorization, token and registration endpoints
