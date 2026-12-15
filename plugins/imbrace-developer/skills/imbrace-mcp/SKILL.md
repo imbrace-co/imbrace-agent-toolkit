@@ -9,23 +9,17 @@ The iMBrace gateway hosts a Model Context Protocol server at `<gateway>/mcp` (st
 Every tool call is replayed through the normal API as the signed-in user, so organization scope, role permissions
 and licences apply. Reference: https://engineer.imbrace.co/mcp/overview/
 
-| Environment | MCP URL |
-|---|---|
-| stable (production) | `https://app-gatewayv2.imbrace.co/mcp` |
-| sandbox | `https://app-gateway.sandbox.imbrace.co/mcp` |
-| on-premise | `https://<their gateway>/mcp` |
-
-Each environment has its own accounts, organizations and API keys. Ask which environment the developer means
-before giving a URL; the plugin's server always connects to production.
+This skill covers the production server, `https://app-gatewayv2.imbrace.co/mcp`, the one the iMBrace plugin
+declares. Each environment has its own accounts, organizations and API keys; if the developer works in another
+environment (sandbox or an on-premise gateway), point them to the MCP overview above for its setup and do not add
+servers for it yourself.
 
 ## How sign-in works
 
 Two methods, one per connection:
 
-- **OAuth 2.1**, where the gateway has it enabled. It is rolling out environment by environment and on-premise
-  gateways may not have it. Check before recommending it: `GET <gateway>/.well-known/oauth-protected-resource/mcp`
-  returns JSON when OAuth is on, and 404 when it is off. If it is off, use the API key method.
-- **API key** (`Authorization: Bearer api_...`): works on every gateway; also for CI and clients without OAuth.
+- **OAuth 2.1**: production has it enabled.
+- **API key** (`Authorization: Bearer api_...`): for CI and clients without OAuth.
 
 With OAuth, a client that connects with only the URL gets a 401 that points it to the iMBrace sign-in. The developer signs in in the browser, then on the consent screen picks:
 
@@ -37,31 +31,22 @@ The client stores and refreshes the token itself. No key is copied anywhere.
 
 ## Connect
 
-Ask which environment and client they use, then give the steps. The developer runs the command or edits the file
-themselves. The OAuth steps below apply only where the gateway has OAuth enabled; otherwise go straight to the
-API key fallback.
+Ask which client they use, then give the steps. The developer runs the command or edits the file themselves.
 
 - **Claude Code**: if the developer uses the iMBrace Claude Code plugin, the `imbrace` server is already added.
   Run `/mcp`, select `imbrace`, choose **Authenticate**, sign in and pick the organization and access. It always
-  points to production. If `/mcp` shows the server as failed (client registration
-  404), OAuth is not enabled on that gateway: disable the plugin's server and add one with an API key (below).
-  Without the plugin (OAuth gateways): `claude mcp add --transport http imbrace https://app-gatewayv2.imbrace.co/mcp`,
-  then `/mcp` → Authenticate.
-  Another environment: add it under its own name (the plugin's server stays on production)
-  (`claude mcp add --transport http imbrace-sandbox https://app-gateway.sandbox.imbrace.co/mcp`), then
-  `/mcp` → that server → Authenticate. Each server signs in separately; its tools are named
-  `mcp__imbrace-sandbox__...`, so call the one for the environment the developer asked about.
-- **claude.ai, Claude Desktop and the mobile apps**: add a **custom connector**. OAuth gateways only, since a custom
-  connector cannot send an API key.
+  points to production.
+  Without the plugin: `claude mcp add --transport http imbrace https://app-gatewayv2.imbrace.co/mcp`, then `/mcp` →
+  Authenticate.
+- **claude.ai, Claude Desktop and the mobile apps**: add a **custom connector** (OAuth only, since a custom
+  connector cannot send an API key).
   1. Settings → Connectors → **Add custom connector** (Team / Enterprise: an Owner adds it in the organization's
      connector settings first, then members connect it).
-  2. Name it per environment (`iMBrace`, `iMBrace (sandbox)`), paste the MCP URL, and leave the advanced OAuth
-     client ID and secret empty (the app registers itself).
+  2. Name it `iMBrace`, paste `https://app-gatewayv2.imbrace.co/mcp`, and leave the advanced OAuth client ID and
+     secret empty (the app registers itself).
   3. **Connect**, sign in, pick the organization and access on the consent screen.
   4. In a chat, turn the connector on from the tools menu.
-  One connector per environment and organization; reconnect to switch organization or access. These apps connect
-  from Anthropic's cloud, so the gateway must be reachable from the internet: an on-premise gateway behind a VPN
-  needs Claude Code or another local client instead.
+  One connector per organization; reconnect to switch organization or access.
 - **Codex CLI**, in `~/.codex/config.toml`:
   ```toml
   [mcp_servers.imbrace]
@@ -71,21 +56,18 @@ API key fallback.
 - **Cursor**, in `.cursor/mcp.json` or `~/.cursor/mcp.json`:
   `{"mcpServers":{"imbrace":{"url":"https://app-gatewayv2.imbrace.co/mcp"}}}`; Cursor then offers to sign in
   to the server.
-- **Clients with stdio only, or no URL at all**: the iMBrace CLI, if the developer has it, runs a local stdio server
-  from a saved profile: `imbrace mcp` (see `imbrace-cli`).
 
 Then test with a read: "List my iMBrace boards" should call a tool such as `listBoards`.
 
 ### Fallback: API key
 
-Use it where the gateway has no OAuth yet, for CI, headless machines, or a client without OAuth. Org key `api_...` from the iMBrace Portal:
+Use it for CI, headless machines, or a client without OAuth. Org key `api_...` from the iMBrace Portal:
 **GovernCore → Generate External Token**. The developer puts it in an environment variable (`IMBRACE_API_KEY`)
 themselves. Never ask for the key in the chat, never print it, and never write it into a file that gets committed.
 
 - Claude Code: `claude mcp add --transport http imbrace https://app-gatewayv2.imbrace.co/mcp --header "Authorization: Bearer $IMBRACE_API_KEY"`
 - Codex CLI: add `bearer_token_env_var = "IMBRACE_API_KEY"` under `[mcp_servers.imbrace]`.
 - Cursor: `"headers": {"Authorization": "Bearer ${env:IMBRACE_API_KEY}"}` in the server entry.
-- stdio bridge: pass the same `Authorization: Bearer $IMBRACE_API_KEY` header in the bridge's own header option.
 
 A static `Authorization` header turns off the client's OAuth flow, and an empty key is rejected with 401, so
 use one method per connection.
@@ -106,13 +88,12 @@ With an **API key**, the connection is read-only unless the URL says otherwise:
 
 `services` and `tags` narrow the available tools for either sign-in method: other tools are neither listed nor
 callable. They are a filter, not access control; access comes from the OAuth scopes or, with an API key, from
-`allowWrite` / `allowDestructive`. Recommend the narrowest access that does the
-job, and sandbox before production.
+`allowWrite` / `allowDestructive`. Recommend the narrowest access that does the job.
 
 ## Using the tools
 
 - Before any create, update or delete, say exactly what will change and get the developer's confirmation.
-  Prefer sandbox for experiments.
+  Prefer a test organization for experiments.
 - **AI agents**: `listAgents` (paged, `search` by name) gives an agent's id; `askAgent` runs it on one message
   (each call is a new conversation, and can take a few minutes). The agent reads at once, but an action that changes
   data waits for the person: the answer is `input-required` with an `approval_id` per action and nothing of it done.

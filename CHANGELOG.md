@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3
+
+- The Claude plugin directory refused 1.0.2 because plugin text added MCP servers the plugin does not declare.
+  `imbrace-mcp` and the plugin README now cover only the production server the plugin declares
+  (`https://app-gatewayv2.imbrace.co/mcp`); sandbox and on-premise MCP setup is left to the MCP overview on
+  engineer.imbrace.co. `imbrace-cli` no longer describes running `imbrace mcp` as a local MCP server.
+- No change to the MCP server or its tools.
+
 ## 1.0.2
 
 - Removed the `imbrace-vibe-code` skill. It pointed the agent at the CLI's own guide inside the npm package as the
