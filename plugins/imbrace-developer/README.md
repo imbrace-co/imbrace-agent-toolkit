@@ -23,6 +23,7 @@ Inside a session: `/plugin marketplace add imbrace-co/imbrace-agent-toolkit`, th
 | `imbrace-mcp` | Connect the hosted MCP server in any client; OAuth sign-in, API key fallback |
 | `imbrace-cli` | Sign in and script the `imbrace` CLI |
 | `imbrace-build-agents-workflows` | AI agent + streaming chat, workflows, knowledge hubs, CRM boards end to end |
+| `imbrace-vibe-code` | Build an app that runs on iMBrace with the `imbrace-vibe-code` CLI: sign in, try it, send it for approval |
 
 Skills load on their own when your request matches, for example *"Help me get started with iMBrace"*.
 
@@ -87,7 +88,7 @@ only these services, and only when you (or your agent, with your approval) run t
 | iMBrace API gateway: `https://app-gatewayv2.imbrace.co` (production), `https://app-gateway.sandbox.imbrace.co` (sandbox), or your on-premise gateway | SDK and CLI calls |
 | iMBrace sign-in: `https://auth.imbrace.co` (or your environment's) | Browser sign-in for the MCP server (OAuth) |
 | `https://engineer.imbrace.co` | Documentation links for you to read; the skills do not fetch it |
-| npm (`registry.npmjs.org`) and PyPI (`pypi.org`) | Only if you install `@imbrace/sdk`, `@imbrace/cli` or the Python `imbrace` package yourself; the skills never install packages |
+| npm (`registry.npmjs.org`) and PyPI (`pypi.org`) | Only if you install `@imbrace/sdk`, `@imbrace/cli` or the Python `imbrace` package yourself, or agree that your agent installs the `imbrace-vibe-code` CLI |
 
 **Credentials.** The plugin stores no credential. Sign-in uses OAuth. If you choose an API key instead, you set
 `IMBRACE_API_KEY` yourself, and the skills send it only to the iMBrace gateway you chose.

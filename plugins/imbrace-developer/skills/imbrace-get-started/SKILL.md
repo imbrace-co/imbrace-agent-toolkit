@@ -1,6 +1,6 @@
 ---
 name: imbrace-get-started
-description: First-use onboarding for the iMBrace platform. Use when a developer asks to get started with iMBrace, connect to iMBrace, get an iMBrace API key, pick an environment (stable, sandbox, develop, on-premise), or decide between the iMBrace SDK, hosted MCP server and CLI. Ends with one verified API call.
+description: First-use onboarding for the iMBrace platform. Use when a developer asks to get started with iMBrace, connect to iMBrace, get an iMBrace API key, pick an environment (cloud, sandbox, on-premise), or decide between the iMBrace SDK, hosted MCP server and CLI. Ends with one verified API call.
 ---
 
 # Get started with iMBrace
@@ -18,8 +18,7 @@ Ask the developer, in one message, and wait for the answers:
    |---|---|---|---|---|
    | iMBrace Cloud | `cloud` / `stable` | `https://app-gatewayv2.imbrace.co` | `https://cloud.imbrace.co` | production |
    | iMBrace Sandbox | `sandbox` / `sandbox` | `https://app-gateway.sandbox.imbrace.co` | `https://sandbox.imbrace.co` | trying things out, integration testing |
-   | develop | `develop` / `develop` | `https://app-gateway.dev.imbrace.co` | `https://webapp.dev.imbrace.co` | iMBrace internal only (needs VPN) |
-   | on-premise | `baseUrl` / `--base-url` | ask for their gateway address | | company's own iMBrace |
+   | another iMBrace (on-premise or internal) | `baseUrl` / `--base-url` | ask for their gateway address | ask for its address | an iMBrace their company runs, or one the iMBrace team gives them |
 
    The SDK calls iMBrace Cloud `cloud` from TypeScript 1.10.0 / Python 1.7.0; `stable` and `prodv2` are older
    names for the same gateway and still work. The CLI only knows `stable`.
@@ -32,6 +31,7 @@ Ask the developer, in one message, and wait for the answers:
    | Let an AI agent read or change their iMBrace data | hosted MCP server | `imbrace-mcp` |
    | Scripts, CI, terminal automation | CLI `@imbrace/cli` | `imbrace-cli` |
    | AI agents, workflows, knowledge hubs, CRM boards | SDK or CLI | `imbrace-build-agents-workflows` |
+   | An app that runs on iMBrace (vibe code) | CLI `imbrace-vibe-code` | `imbrace-vibe-code` |
 
 ## 2. Get a credential
 

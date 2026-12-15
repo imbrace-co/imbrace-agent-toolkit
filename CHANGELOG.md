@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.4
+
+- New skill `imbrace-vibe-code` in `imbrace-developer`: build an app that runs on iMBrace with the
+  `imbrace-vibe-code` CLI. It hands commands and steps to the installed CLI and the guide inside its package, and
+  keeps the fixed rules: no API key or password in the chat, never pick an iMBrace for the developer, send for
+  approval only when asked, never approve anything in the dashboard.
+- `imbrace-get-started` no longer lists the iMBrace development environment; another iMBrace (on-premise or
+  internal) is reached by its address.
+
+## imbrace plugin 1.1.1
+
+- The Claude plugin directory refuses servers on development or staging hosts, so the `imbrace` plugin declares
+  two MCP servers: `imbrace-sandbox` and `imbrace-prod`.
+
 ## imbrace plugin 1.1.0
 
 - The `imbrace` plugin declares three MCP servers, one per iMBrace environment: `imbrace-sandbox` (sandbox, the

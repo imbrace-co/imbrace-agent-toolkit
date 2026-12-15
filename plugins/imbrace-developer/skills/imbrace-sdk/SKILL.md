@@ -26,7 +26,7 @@ import { ImbraceClient } from "@imbrace/sdk";
 const client = new ImbraceClient({
   apiKey: process.env.IMBRACE_API_KEY,
   organizationId: process.env.IMBRACE_ORGANIZATION_ID, // recommended; required for chat-ai, AI agent chat, document AI
-  env: "cloud", // "cloud" (default) | "sandbox" | "develop"; "stable"/"prodv2" = older names for "cloud"
+  env: "cloud", // "cloud" (default) | "sandbox"; "stable"/"prodv2" = older names for "cloud"
 });
 
 // App where each user signs in: their acc_... access token (OTP login, see below)
