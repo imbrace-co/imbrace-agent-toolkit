@@ -1,5 +1,9 @@
 # Changelog
 
+## imbrace plugin 1.0.1
+
+- The `imbrace` plugin's icon is the iMBrace app icon (the one the iMBrace web app uses), as an SVG.
+
 ## imbrace plugin 1.0.0
 
 - New plugin `imbrace` (`plugins/imbrace`) for the Claude plugin directory: the hosted MCP server (production) and
