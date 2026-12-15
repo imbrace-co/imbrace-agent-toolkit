@@ -17,8 +17,10 @@ The plugin offers two iMBrace environments, each its own MCP server with its own
 
 Rules for environments:
 
-- At the start of iMBrace work in a session, ask which environment this session works with, unless the person
-  already said it. Only suggest sandbox; never pick an environment for them.
+- Do not ask for an environment up front. Use the one the person names in the chat ("in sandbox…", "in
+  production…"). When they name none, use the environment that is connected if only one is.
+- If more than one environment is connected and the person has not named one, reading may wait for a one-line
+  question; before any change, always ask which environment. Never pick one for them.
 - If more than one environment is connected, the same tools appear once per environment. Recommend that the person
   disconnects the environments they are not working with, so no call goes to the wrong one.
 - Use only the tools of the chosen environment. Name the environment in every answer that shows data and in every

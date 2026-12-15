@@ -14,8 +14,8 @@ The plugin declares one MCP server per iMBrace environment. Each has its own acc
 - `imbrace-prod`: production, the live iMBrace with real customer data.
 
 Connect only the environment you work with and disconnect the others: every connected environment adds its own copy
-of the tools. At the start of iMBrace work Claude asks which environment the session uses, names it in its answers,
-and never switches environment without asking.
+of the tools. Say in the chat which environment to work in ("in sandbox…", "in production…"); with only one connected, Claude uses
+that one. Claude names the environment in its answers and asks before a change when it is not clear.
 
 ## Sign in
 

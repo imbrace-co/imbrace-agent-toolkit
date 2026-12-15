@@ -1,5 +1,10 @@
 # Changelog
 
+## imbrace plugin 1.1.2
+
+- The `imbrace` skill no longer asks for an environment at the start: it uses the environment the person names in the
+  chat, or the only one connected, and asks before a change when more than one is connected and none was named.
+
 ## 1.0.4
 
 - New skill `imbrace-vibe-code` in `imbrace-developer`: build an app that runs on iMBrace with the
