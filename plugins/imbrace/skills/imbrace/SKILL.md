@@ -10,10 +10,9 @@ normal iMBrace permissions: the organization, the person's role and the organiza
 
 ## Environments
 
-The plugin offers three iMBrace environments, each its own MCP server with its own accounts and data:
+The plugin offers two iMBrace environments, each its own MCP server with its own accounts and data:
 
 - `imbrace-sandbox`: sandbox, for trying iMBrace and testing. Suggest it when the person has no preference.
-- `imbrace-dev`: development, for the iMBrace team and partners building on iMBrace. Its data can be reset.
 - `imbrace-prod`: production, the live iMBrace with real customer data.
 
 Rules for environments:
