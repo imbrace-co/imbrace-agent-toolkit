@@ -11,6 +11,13 @@
   },
   "plugins": [
     {
+      "name": "imbrace",
+      "source": "./plugins/imbrace",
+      "description": "Work with your iMBrace organization from Claude: CRM boards, contacts, conversations, workflows and AI agents over the hosted MCP server.",
+      "category": "productivity",
+      "keywords": ["imbrace", "mcp", "crm", "conversations", "ai-agents", "workflows"]
+    },
+    {
       "name": "imbrace-developer",
       "source": "./plugins/imbrace-developer",
       "description": "Build on iMBrace: SDK (TypeScript/Python), hosted MCP server, CLI, AI agents, workflows, and CRM boards.",

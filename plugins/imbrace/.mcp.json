@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "imbrace": {
+      "type": "http",
+      "url": "https://app-gatewayv2.imbrace.co/mcp"
+    }
+  }
+}
