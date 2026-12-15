@@ -1,5 +1,9 @@
 # Changelog
 
+## imbrace plugin 1.2.3
+
+- The `imbrace` skill names no web address (the directory holds an update of a live plugin whose text adds one): iMBrace Cloud and the apps on it are named in words; the app address comes from the tool's answer.
+
 ## imbrace plugin 1.2.2
 
 - New iMBrace icon (orange ι and blue square on white, no frame), redrawn from the 2026-11-10 logo as a 512×512 SVG.
