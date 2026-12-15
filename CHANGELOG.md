@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2
+
+- Removed the `imbrace-vibe-code` skill. It pointed the agent at the CLI's own guide inside the npm package as the
+  authority on commands, which the Claude plugin directory treats as instructions from outside the plugin. The
+  `imbrace-vibe-code` CLI ships its own guide, and https://engineer.imbrace.co documents it for people.
+- Skills no longer install or update packages: `imbrace-get-started`, `imbrace-sdk` and `imbrace-cli` name the package
+  and leave installing it to the developer. `imbrace-mcp` no longer suggests the `mcp-remote` bridge; stdio-only
+  clients use the CLI's `imbrace mcp`.
+- No change to the MCP server or its tools.
+
 ## 1.0.1
 
 - The Claude Code plugin and its marketplace name iMBrace Inc as author and owner, the same publisher as the OpenAI

@@ -8,12 +8,14 @@ description: Write code with the official iMBrace SDKs, @imbrace/sdk (TypeScript
 Both SDKs wrap the same gateway API with the same namespaces, auth model and retry rules.
 Reference: https://engineer.imbrace.co/sdk/overview/
 
-## Install
+## Packages
 
 | | Package | Runtime |
 |---|---|---|
-| TypeScript | `npm install @imbrace/sdk` | Node 18+ or a browser with `fetch` |
-| Python | `pip install imbrace` | Python 3.9+; `AsyncImbraceClient` for async stacks |
+| TypeScript | `@imbrace/sdk` (npm) | Node 18+ or a browser with `fetch` |
+| Python | `imbrace` (PyPI) | Python 3.9+; `AsyncImbraceClient` for async stacks |
+
+The developer adds the package to their project. If it is missing, tell them which one; do not install it yourself.
 
 ## Create the client once and reuse it
 
