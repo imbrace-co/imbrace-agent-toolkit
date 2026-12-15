@@ -11,7 +11,6 @@ their tools safely. Sign-in happens in the browser; nothing is stored in the plu
 The plugin declares one MCP server per iMBrace environment. Each has its own accounts and data:
 
 - `imbrace-sandbox`: sandbox, for trying iMBrace and testing. Start here.
-- `imbrace-dev`: development, for the iMBrace team and partners building on iMBrace. Its data can be reset.
 - `imbrace-prod`: production, the live iMBrace with real customer data.
 
 Connect only the environment you work with and disconnect the others: every connected environment adds its own copy
