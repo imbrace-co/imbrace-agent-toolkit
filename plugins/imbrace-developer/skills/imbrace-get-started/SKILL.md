@@ -1,6 +1,6 @@
 ---
 name: imbrace-get-started
-description: First-use onboarding for the iMBrace platform. Use when a developer asks to get started with iMBrace, connect to iMBrace, get an iMBrace API key, pick an environment (stable, sandbox, develop, on-premise), or decide between the iMBrace SDK, hosted MCP server, CLI and vibe-code app hosting. Ends with one verified API call.
+description: First-use onboarding for the iMBrace platform. Use when a developer asks to get started with iMBrace, connect to iMBrace, get an iMBrace API key, pick an environment (stable, sandbox, develop, on-premise), or decide between the iMBrace SDK, hosted MCP server and CLI. Ends with one verified API call.
 ---
 
 # Get started with iMBrace
@@ -32,7 +32,6 @@ Ask the developer, in one message, and wait for the answers:
    | Let an AI agent read or change their iMBrace data | hosted MCP server | `imbrace-mcp` |
    | Scripts, CI, terminal automation | CLI `@imbrace/cli` | `imbrace-cli` |
    | AI agents, workflows, knowledge hubs, CRM boards | SDK or CLI | `imbrace-build-agents-workflows` |
-   | Build and host a full app on iMBrace (vibe code) | CLI `imbrace-vibe-code` | `imbrace-vibe-code` |
 
 ## 2. Get a credential
 
@@ -40,11 +39,9 @@ Ask the developer, in one message, and wait for the answers:
   It is shown only once. Use it for backends, scripts and CI.
 - **Access token** (`acc_...`, per user): from OTP login (`client.requestOtp` → `client.loginWithOtp` →
   `client.selectOrganization`). Use it when each end-user signs in to an app you build.
-- **Browser sign-in, no key to copy** (two paths only):
-  - **MCP**: where the gateway has OAuth enabled (iMBrace Cloud and Sandbox; on-premise gateways may not have it),
-    the hosted MCP server accepts a browser sign-in; otherwise use the API key (see `imbrace-mcp`).
-  - **Vibe coding**: `imbrace-vibe-code login` prints a sign-in link and stores an org API key for the developer
-    (see `imbrace-vibe-code`). Never ask for a key or a password on this path.
+- **Browser sign-in, no key to copy** (MCP only): where the gateway has OAuth enabled (iMBrace Cloud and Sandbox;
+  on-premise gateways may not have it), the hosted MCP server accepts a browser sign-in; otherwise use the API key
+  (see `imbrace-mcp`).
 
 Rules for credentials:
 - Ask the developer to put the key in an environment variable or `.env` file themselves (for example
@@ -55,11 +52,10 @@ Rules for credentials:
 
 ## 3. Prove it works with one call
 
-TypeScript (Node 18+):
+The developer adds the packages to their own project; tell them which ones and let them install them. Do not install
+packages yourself.
 
-```bash
-npm install @imbrace/sdk dotenv
-```
+TypeScript (Node 18+), packages `@imbrace/sdk` and `dotenv`:
 
 ```js
 // check.mjs (ES module), run with: node check.mjs
@@ -75,11 +71,7 @@ const { data: boards } = await client.boards.list();
 console.log(`Connected. ${boards.length} board(s).`);
 ```
 
-Python (3.9+):
-
-```bash
-pip install imbrace python-dotenv
-```
+Python (3.9+), packages `imbrace` and `python-dotenv`:
 
 ```python
 import os

@@ -9,11 +9,8 @@ description: Use the iMBrace CLI (@imbrace/cli, command `imbrace`) from a termin
 
 ## Install and sign in
 
-```bash
-npm install -g @imbrace/cli
-imbrace --version
-imbrace update            # self-update (v0.6.8+); only when the developer asks
-```
+The developer installs and updates the CLI themselves (npm package `@imbrace/cli`, see the reference above). Check
+that it is there with `imbrace --version`; if it is missing, say so and stop. Do not install or update it yourself.
 
 Prefer letting the developer sign in interactively in their own terminal: `imbrace login` asks for the method
 (API key or email + password), profile and environment, and the key never appears in a command line.

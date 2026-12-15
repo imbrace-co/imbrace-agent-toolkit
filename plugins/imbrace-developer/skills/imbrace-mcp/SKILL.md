@@ -71,10 +71,8 @@ API key fallback.
 - **Cursor**, in `.cursor/mcp.json` or `~/.cursor/mcp.json`:
   `{"mcpServers":{"imbrace":{"url":"https://app-gatewayv2.imbrace.co/mcp"}}}`; Cursor then offers to sign in
   to the server.
-- **Clients with stdio only**: they need a stdio-to-HTTP bridge, such as the `mcp-remote` npm package, pointed at
-  `https://app-gatewayv2.imbrace.co/mcp`; it opens the browser sign-in. Installing a bridge is the developer's
-  choice: suggest it, do not install it yourself.
-- **No URL at all**: the CLI runs a local stdio server from a saved profile: `imbrace mcp` (see `imbrace-cli`).
+- **Clients with stdio only, or no URL at all**: the iMBrace CLI, if the developer has it, runs a local stdio server
+  from a saved profile: `imbrace mcp` (see `imbrace-cli`).
 
 Then test with a read: "List my iMBrace boards" should call a tool such as `listBoards`.
 
