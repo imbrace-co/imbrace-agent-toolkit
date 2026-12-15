@@ -5,36 +5,14 @@ description: Use the iMBrace tools safely. Use when the user asks about their iM
 
 # Working with iMBrace
 
-The iMBrace tools act inside one iMBrace environment and one organization, as the person who signed in. Every call goes through the
-normal iMBrace permissions: the organization, the person's role and the organization's plan all apply.
-
-## Environments
-
-The plugin offers two iMBrace environments, each its own MCP server with its own accounts and data:
-
-- `imbrace-prod`: iMBrace Cloud (cloud.imbrace.co), the live iMBrace with real customer data. The default.
-- `imbrace-sandbox`: iMBrace Sandbox (sandbox.imbrace.co), for trying iMBrace and testing. It works exactly like
-  iMBrace Cloud; only the address and the data differ.
-
-Rules for environments:
-
-- Do not ask for an environment up front. Use the one the person names in the chat ("in sandbox…", "in
-  production…"). When they name none, use the environment that is connected if only one is, else iMBrace Cloud.
-- When iMBrace Cloud was chosen by default and both are connected, say so in the answer, and before any change
-  confirm it is iMBrace Cloud the person means.
-- If more than one environment is connected, the same tools appear once per environment. Recommend that the person
-  disconnects the environments they are not working with, so no call goes to the wrong one.
-- Use only the tools of the chosen environment. Name the environment in every answer that shows data and in every
-  confirmation before a change ("in production: delete 2 items from Leads"). Be extra careful in production.
-- Never move to another environment on your own. If the person asks for another one, confirm the switch first; if
-  that environment is not connected, ask them to connect it.
-- Ids, organizations and accounts do not carry over between environments.
+The iMBrace tools act in iMBrace Cloud (cloud.imbrace.co), in one organization, as the person who signed in. Every
+call goes through the normal iMBrace permissions: the organization, the person's role and the organization's plan all
+apply. The data is live customer data: be careful with every change.
 
 ## Sign-in and access
 
-- The person signs in to iMBrace in the browser the first time a tool of an environment is used (in Claude Code:
-  the MCP server list, the server of that environment, Authenticate). Each environment has its own sign-in and its
-  own account. They never paste anything into the chat.
+- The person signs in to iMBrace in the browser the first time a tool is used (in Claude Code: the MCP server list,
+  the `imbrace` server, Authenticate). They never paste anything into the chat.
 - On the consent screen they pick the organization and the access: read always, create and update (write), and
   delete. They can leave write and delete off.
 - One sign-in works in one organization. To work in another organization or change the access, they sign in again.
@@ -57,11 +35,9 @@ Rules for environments:
 
 ## Vibe code (apps on iMBrace)
 
-Vibe code goes through iMBrace Cloud only: use the `imbrace-prod` tools, whichever environment the rest of the chat
-uses. An app built on iMBrace is served under the organization, at `https://cloud.imbrace.co/<org>/<app>/`. iMBrace
-itself tries each app in its sandbox and sends it to iMBrace Cloud once the organization's Super Admin approves it:
-the person never deploys to the sandbox, and never connects `imbrace-sandbox` for vibe code. If they ask about vibe
-code while only `imbrace-sandbox` is connected, tell them it runs on iMBrace Cloud and ask them to connect it.
+An app built on iMBrace ("vibe code") is served under the organization, at `https://cloud.imbrace.co/<org>/<app>/`.
+iMBrace itself tries each app in its sandbox and sends it to iMBrace Cloud once the organization's Super Admin
+approves it: the person never deploys to a sandbox.
 
 The tools act as the person who signed in and see only that organization's apps:
 
