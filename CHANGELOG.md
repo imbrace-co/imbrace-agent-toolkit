@@ -1,5 +1,9 @@
 # Changelog
 
+## imbrace plugin 1.2.2
+
+- New iMBrace icon (orange ι and blue square on white, no frame), redrawn from the 2026-11-10 logo as a 512×512 SVG.
+
 ## imbrace plugin 1.2.1
 
 - One way in: iMBrace Cloud. The plugin declares one MCP server, `imbrace` (cloud, as in 1.0.1), and the skill no
