@@ -4,6 +4,15 @@ Official iMBrace plugins for AI coding agents. Install once, and your agent know
 [iMBrace](https://engineer.imbrace.co): the TypeScript/Python SDK, the hosted MCP server, the CLI, AI agents,
 workflows, knowledge hubs and CRM boards.
 
+## Plugins
+
+| Plugin | For |
+|---|---|
+| `imbrace` | Work with your iMBrace organization from Claude: the hosted MCP server plus one skill with the rules for its tools. The plugin listed in the Claude plugin directory. |
+| `imbrace-developer` | Build on iMBrace: the hosted MCP server plus skills for the SDK, the CLI, AI agents, workflows, knowledge hubs and CRM boards. |
+
+Both connect to the same hosted MCP server; install one of them.
+
 ## Claude Code
 
 Requires Claude Code 2.1.275 or later.
@@ -21,8 +30,8 @@ The plugin adds the hosted iMBrace MCP server (production by default), with no A
 without OAuth (on-premise gateways may not have it), and for CI, connect with an API key as described in
 [the plugin README](plugins/imbrace-developer/README.md). The skills work either way.
 
-Sandbox, on-premise or several environments at once: see
-[Other environments](plugins/imbrace-developer/README.md#other-environments). Using Claude on the web, desktop or
+Sandbox, on-premise or several environments at once: see the
+[MCP overview](https://engineer.imbrace.co/mcp/overview/). Using Claude on the web, desktop or
 mobile instead of Claude Code: add iMBrace as a
 [custom connector](plugins/imbrace-developer/README.md#claude-web-desktop-and-mobile-custom-connector).
 
@@ -39,10 +48,11 @@ link will be added here).
 
 ```
 .claude-plugin/marketplace.json      marketplace "imbrace-developer-tools"
+plugins/imbrace/                     plugin for the Claude plugin directory: MCP server + one skill
 plugins/imbrace-developer/
   .claude-plugin/plugin.json         plugin manifest (version, listing fields)
   .mcp.json                          hosted iMBrace MCP server (OAuth)
-  skills/<name>/SKILL.md             six skills
+  skills/<name>/SKILL.md             five skills
 openai/codex-plugin.json             OpenAI / Codex listing manifest
 scripts/package.mjs                  builds dist/*.zip and checks limits
 docs/                                release and submission checklists
@@ -53,6 +63,7 @@ docs/                                release and submission checklists
 ```bash
 claude plugin validate .                          # marketplace
 claude plugin validate ./plugins/imbrace-developer --strict --profile directory
+claude plugin validate ./plugins/imbrace --strict --profile directory
 claude --plugin-dir ./plugins/imbrace-developer   # try local changes
 node scripts/package.mjs                          # build both release zips into dist/
 ```

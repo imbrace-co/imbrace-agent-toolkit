@@ -1,5 +1,12 @@
 # Changelog
 
+## imbrace plugin 1.0.0
+
+- New plugin `imbrace` (`plugins/imbrace`) for the Claude plugin directory: the hosted MCP server (production) and
+  one skill, `imbrace`, with the rules for using its tools (sign-in, confirmation before changes, AI agent approvals,
+  errors). Its text has no install steps or shell commands, which the directory refuses from organizations that are
+  not Verified. `imbrace-developer` stays the full developer plugin, installed from this marketplace.
+
 ## 1.0.3
 
 - The Claude plugin directory refused 1.0.2 because plugin text added MCP servers the plugin does not declare.

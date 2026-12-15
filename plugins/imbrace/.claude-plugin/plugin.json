@@ -1,0 +1,19 @@
+{
+  "name": "imbrace",
+  "displayName": "iMBrace",
+  "version": "1.0.0",
+  "description": "Work with your iMBrace organization from Claude: CRM data boards, contacts, conversations, workflows and AI agents, through the iMBrace hosted MCP server with your own sign-in.",
+  "author": {
+    "name": "iMBrace Inc",
+    "url": "https://engineer.imbrace.co"
+  },
+  "homepage": "https://engineer.imbrace.co",
+  "repository": "https://github.com/imbrace-co/imbrace-agent-toolkit",
+  "license": "MIT",
+  "keywords": ["imbrace", "mcp", "crm", "conversations", "ai-agents", "workflows"],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://engineer.imbrace.co/mcp/overview/",
+  "supportUrl": "https://github.com/imbrace-co/imbrace-agent-toolkit/issues",
+  "privacyPolicyUrl": "https://www.imbrace.co/privacy-policy/",
+  "termsOfServiceUrl": "https://www.imbrace.co/terms-and-conditions/"
+}
