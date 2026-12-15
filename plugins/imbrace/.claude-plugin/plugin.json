@@ -1,8 +1,8 @@
 {
   "name": "imbrace",
   "displayName": "iMBrace",
-  "version": "1.2.0",
-  "description": "Work with your iMBrace organization from Claude: CRM data boards, contacts, conversations, workflows, AI agents and vibe-code apps, through the iMBrace hosted MCP servers (sandbox and production) with your own sign-in.",
+  "version": "1.2.1",
+  "description": "Work with your iMBrace organization from Claude: CRM data boards, contacts, conversations, workflows, AI agents and vibe-code apps, through the iMBrace Cloud hosted MCP server with your own sign-in.",
   "author": {
     "name": "iMBrace Inc",
     "url": "https://engineer.imbrace.co"

@@ -1,5 +1,11 @@
 # Changelog
 
+## imbrace plugin 1.2.1
+
+- One way in: iMBrace Cloud. The plugin declares one MCP server, `imbrace` (cloud, as in 1.0.1), and the skill no
+  longer chooses between environments; vibe code goes through iMBrace Cloud, which tries each app in its sandbox by
+  itself.
+
 ## imbrace plugin 1.2.0
 
 - iMBrace Cloud (`imbrace-prod`, cloud.imbrace.co) is the default environment; iMBrace Sandbox works the same way at
