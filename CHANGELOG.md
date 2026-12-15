@@ -1,5 +1,9 @@
 # Changelog
 
+## imbrace plugin 1.2.4
+
+- The plugin README names no web address the live version lacks (the directory refuses an update that adds one).
+
 ## imbrace plugin 1.2.3
 
 - The `imbrace` skill names no web address (the directory holds an update of a live plugin whose text adds one): iMBrace Cloud and the apps on it are named in words; the app address comes from the tool's answer.
