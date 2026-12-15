@@ -19,7 +19,7 @@ For agents and CI, sign in without prompts. The CLI has no environment variable 
 pass it from a variable the developer set (never ask for it in the chat, never type the literal key):
 
 ```bash
-imbrace login --api-key "$IMBRACE_API_KEY" --env sandbox      # env: stable | sandbox | develop
+imbrace login --api-key "$IMBRACE_API_KEY" --env sandbox      # env: stable | sandbox
 imbrace login --api-key "$IMBRACE_API_KEY" --profile work --env stable --org-id <orgId>
 imbrace whoami --json
 ```
