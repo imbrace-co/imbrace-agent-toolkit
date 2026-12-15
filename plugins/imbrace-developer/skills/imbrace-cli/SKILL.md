@@ -1,6 +1,6 @@
 ---
 name: imbrace-cli
-description: Use the iMBrace CLI (@imbrace/cli, command `imbrace`) from a terminal, script or CI. Use when asked to install or log in to the iMBrace CLI, manage profiles, list or change data boards, AI agents, document AI, guardrails, orchestrators or workflows from the command line, or run `imbrace mcp` as a local MCP server.
+description: Use the iMBrace CLI (@imbrace/cli, command `imbrace`) from a terminal, script or CI. Use when asked to install or log in to the iMBrace CLI, manage profiles, list or change data boards, AI agents, document AI, guardrails, orchestrators or workflows from the command line.
 ---
 
 # iMBrace CLI
@@ -77,14 +77,3 @@ imbrace workflow run-detail <runId> --json
 Workflows are a linked list of nodes from the trigger through `nextAction`; node edits go through flow operations
 (`UPDATE_TRIGGER`, `ADD_ACTION`, `UPDATE_ACTION`, `DELETE_ACTION`, `LOCK_AND_PUBLISH`). `imbrace workflow node add-raw`
 accepts a raw operation (`--op '<json>'` or `--op-file`).
-
-## Local MCP server
-
-```bash
-imbrace mcp                                   # read-only tools
-imbrace mcp --allow-write                     # + create / update
-imbrace mcp --allow-write --allow-destructive # + delete
-imbrace mcp --services dataBoard,workflow --profile work
-```
-
-Tools are named `<service>_<operationId>`, e.g. `dataBoard_listBoards`. For the hosted server instead, see `imbrace-mcp`.
