@@ -1,5 +1,13 @@
 # Changelog
 
+## imbrace plugin 1.1.0
+
+- The `imbrace` plugin declares three MCP servers, one per iMBrace environment: `imbrace-sandbox` (sandbox, the
+  suggested start), `imbrace-dev` (development) and `imbrace-prod` (production, the server 1.0.x connected to as
+  `imbrace`). People connect the environment they work with.
+- The `imbrace` skill asks which environment a session works with, recommends disconnecting the environments not in
+  use, names the environment in answers and before every change, and never switches environment on its own.
+
 ## imbrace plugin 1.0.1
 
 - The `imbrace` plugin's icon is the iMBrace app icon (the one the iMBrace web app uses), as an SVG.

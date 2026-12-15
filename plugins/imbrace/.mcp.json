@@ -1,6 +1,14 @@
 {
   "mcpServers": {
-    "imbrace": {
+    "imbrace-sandbox": {
+      "type": "http",
+      "url": "https://app-gateway.sandbox.imbrace.co/mcp"
+    },
+    "imbrace-dev": {
+      "type": "http",
+      "url": "https://app-gateway.dev.imbrace.co/mcp"
+    },
+    "imbrace-prod": {
       "type": "http",
       "url": "https://app-gatewayv2.imbrace.co/mcp"
     }

@@ -3,16 +3,29 @@
 Work with your iMBrace organization from Claude: CRM data boards and records, contacts, conversations, workflows
 (FlowOps), AI agents, teams and users.
 
-The plugin connects Claude to the iMBrace hosted MCP server (production, https://app-gatewayv2.imbrace.co/mcp) and
-adds one skill, `imbrace`, with the rules for using its tools safely. Sign-in happens in the browser; nothing is stored in the plugin.
+The plugin connects Claude to the iMBrace hosted MCP servers and adds one skill, `imbrace`, with the rules for using
+their tools safely. Sign-in happens in the browser; nothing is stored in the plugin.
+
+## Environments
+
+The plugin declares one MCP server per iMBrace environment. Each has its own accounts and data:
+
+- `imbrace-sandbox`: sandbox, for trying iMBrace and testing. Start here.
+- `imbrace-dev`: development, for the iMBrace team and partners building on iMBrace. Its data can be reset.
+- `imbrace-prod`: production, the live iMBrace with real customer data.
+
+Connect only the environment you work with and disconnect the others: every connected environment adds its own copy
+of the tools. At the start of iMBrace work Claude asks which environment the session uses, names it in its answers,
+and never switches environment without asking.
 
 ## Sign in
 
-1. In Claude Code, open the MCP server list, select `imbrace` and choose Authenticate.
-2. Sign in to iMBrace in the browser. On the consent screen pick the organization and the access to grant: read
-   (always), create and update, and delete.
-3. Back in Claude the iMBrace tools appear. To switch organization or access, clear the authentication of the
-   `imbrace` server and sign in again.
+1. In Claude Code, open the MCP server list, select the server of your environment (for example `imbrace-sandbox`)
+   and choose Authenticate. In the Claude apps, connect that environment's connector.
+2. Sign in to iMBrace in the browser with your account in that environment. On the consent screen pick the
+   organization and the access to grant: read (always), create and update, and delete.
+3. Back in Claude the iMBrace tools appear. To switch organization or access, clear the authentication of that
+   server and sign in again.
 
 Your organization's plan must include MCP access; an iMBrace admin enables it.
 
@@ -31,7 +44,7 @@ and Claude shows you the actions to approve or reject.
 Tool calls read, and with the access you grant change, records in the iMBrace organization you signed in to (for
 example boards, contacts and conversations, which can include personal data). iMBrace keeps them in your account.
 Everything runs as your iMBrace user, under the [iMBrace privacy policy](https://www.imbrace.co/privacy-policy/)
-and [terms](https://www.imbrace.co/terms-and-conditions/). iMBrace Inc operates the MCP server.
+and [terms](https://www.imbrace.co/terms-and-conditions/). iMBrace Inc operates the MCP servers.
 
 ## More
 

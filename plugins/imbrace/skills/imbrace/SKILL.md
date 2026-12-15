@@ -5,13 +5,34 @@ description: Use the iMBrace tools safely. Use when the user asks about their iM
 
 # Working with iMBrace
 
-The iMBrace tools act inside one iMBrace organization, as the person who signed in. Every call goes through the
+The iMBrace tools act inside one iMBrace environment and one organization, as the person who signed in. Every call goes through the
 normal iMBrace permissions: the organization, the person's role and the organization's plan all apply.
+
+## Environments
+
+The plugin offers three iMBrace environments, each its own MCP server with its own accounts and data:
+
+- `imbrace-sandbox`: sandbox, for trying iMBrace and testing. Suggest it when the person has no preference.
+- `imbrace-dev`: development, for the iMBrace team and partners building on iMBrace. Its data can be reset.
+- `imbrace-prod`: production, the live iMBrace with real customer data.
+
+Rules for environments:
+
+- At the start of iMBrace work in a session, ask which environment this session works with, unless the person
+  already said it. Only suggest sandbox; never pick an environment for them.
+- If more than one environment is connected, the same tools appear once per environment. Recommend that the person
+  disconnects the environments they are not working with, so no call goes to the wrong one.
+- Use only the tools of the chosen environment. Name the environment in every answer that shows data and in every
+  confirmation before a change ("in production: delete 2 items from Leads"). Be extra careful in production.
+- Never move to another environment on your own. If the person asks for another one, confirm the switch first; if
+  that environment is not connected, ask them to connect it.
+- Ids, organizations and accounts do not carry over between environments.
 
 ## Sign-in and access
 
-- The person signs in to iMBrace in the browser the first time a tool is used (in Claude Code: the MCP server list,
-  the `imbrace` server, Authenticate). They never paste anything into the chat.
+- The person signs in to iMBrace in the browser the first time a tool of an environment is used (in Claude Code:
+  the MCP server list, the server of that environment, Authenticate). Each environment has its own sign-in and its
+  own account. They never paste anything into the chat.
 - On the consent screen they pick the organization and the access: read always, create and update (write), and
   delete. They can leave write and delete off.
 - One sign-in works in one organization. To work in another organization or change the access, they sign in again.
