@@ -5,7 +5,7 @@ description: Use the iMBrace tools safely. Use when the user asks about their iM
 
 # Working with iMBrace
 
-The iMBrace tools act in iMBrace Cloud (cloud.imbrace.co), in one organization, as the person who signed in. Every
+The iMBrace tools act in iMBrace Cloud, in one organization, as the person who signed in. Every
 call goes through the normal iMBrace permissions: the organization, the person's role and the organization's plan all
 apply. The data is live customer data: be careful with every change.
 
@@ -35,7 +35,7 @@ apply. The data is live customer data: be careful with every change.
 
 ## Vibe code (apps on iMBrace)
 
-An app built on iMBrace ("vibe code") is served under the organization, at `https://cloud.imbrace.co/<org>/<app>/`.
+An app built on iMBrace ("vibe code") is served on iMBrace Cloud under the organization's name.
 iMBrace itself tries each app in its sandbox and sends it to iMBrace Cloud once the organization's Super Admin
 approves it: the person never deploys to a sandbox.
 
