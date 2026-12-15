@@ -3,7 +3,7 @@
 Work with your iMBrace organization from Claude: CRM data boards and records, contacts, conversations, workflows
 (FlowOps), AI agents, teams and users, and the apps it has built on iMBrace (vibe code).
 
-The plugin connects Claude to iMBrace Cloud (cloud.imbrace.co) through its hosted MCP server, `imbrace`, and adds
+The plugin connects Claude to iMBrace Cloud through its hosted MCP server, `imbrace`, and adds
 one skill, `imbrace`, with the rules for using its tools safely. Sign-in happens in the browser; nothing is stored in
 the plugin.
 
