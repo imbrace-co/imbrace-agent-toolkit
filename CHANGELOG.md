@@ -1,5 +1,14 @@
 # Changelog
 
+## imbrace plugin 1.2.0
+
+- iMBrace Cloud (`imbrace-prod`, cloud.imbrace.co) is the default environment; iMBrace Sandbox works the same way at
+  sandbox.imbrace.co.
+- The `imbrace` skill covers vibe code through the hosted MCP tools of iMBrace Cloud only — no CLI, no separate
+  sign-in, no sandbox step for the person (iMBrace tries the app in its sandbox and sends it to Cloud once the Super
+  Admin approves): `listVibeWorkspaces` / `getVibeWorkspace` (a workspace's app; while Cloud has no workspaces the app
+  is built on its own), `listVibeApps` / `getVibeApp`, `getVibeAppLogs`, and `deleteVibeApp` only when asked.
+
 ## imbrace plugin 1.1.2
 
 - The `imbrace` skill no longer asks for an environment at the start: it uses the environment the person names in the

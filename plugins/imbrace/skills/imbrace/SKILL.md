@@ -1,6 +1,6 @@
 ---
 name: imbrace
-description: Use the iMBrace tools safely. Use when the user asks about their iMBrace organization (data boards and records, contacts, conversations, workflows, AI agents, teams and users), when an iMBrace tool needs sign-in, or when an iMBrace tool call fails or a tool is missing.
+description: Use the iMBrace tools safely. Use when the user asks about their iMBrace organization (data boards and records, contacts, conversations, workflows, AI agents, teams and users, vibe-code apps and workspaces), when an iMBrace tool needs sign-in, or when an iMBrace tool call fails or a tool is missing.
 ---
 
 # Working with iMBrace
@@ -12,15 +12,16 @@ normal iMBrace permissions: the organization, the person's role and the organiza
 
 The plugin offers two iMBrace environments, each its own MCP server with its own accounts and data:
 
-- `imbrace-sandbox`: sandbox, for trying iMBrace and testing. Suggest it when the person has no preference.
-- `imbrace-prod`: production, the live iMBrace with real customer data.
+- `imbrace-prod`: iMBrace Cloud (cloud.imbrace.co), the live iMBrace with real customer data. The default.
+- `imbrace-sandbox`: iMBrace Sandbox (sandbox.imbrace.co), for trying iMBrace and testing. It works exactly like
+  iMBrace Cloud; only the address and the data differ.
 
 Rules for environments:
 
 - Do not ask for an environment up front. Use the one the person names in the chat ("in sandbox…", "in
-  production…"). When they name none, use the environment that is connected if only one is.
-- If more than one environment is connected and the person has not named one, reading may wait for a one-line
-  question; before any change, always ask which environment. Never pick one for them.
+  production…"). When they name none, use the environment that is connected if only one is, else iMBrace Cloud.
+- When iMBrace Cloud was chosen by default and both are connected, say so in the answer, and before any change
+  confirm it is iMBrace Cloud the person means.
 - If more than one environment is connected, the same tools appear once per environment. Recommend that the person
   disconnects the environments they are not working with, so no call goes to the wrong one.
 - Use only the tools of the chosen environment. Name the environment in every answer that shows data and in every
@@ -53,6 +54,29 @@ Rules for environments:
   `input-required` with an `approval_id` per action, and none of it is done yet. Show the actions to the person,
   and only after they answer call `respondToAgentApproval` with each `approval_id` and their decision. Never approve
   on their behalf. A request expires after 15 minutes; ask again if it does.
+
+## Vibe code (apps on iMBrace)
+
+Vibe code goes through iMBrace Cloud only: use the `imbrace-prod` tools, whichever environment the rest of the chat
+uses. An app built on iMBrace is served under the organization, at `https://cloud.imbrace.co/<org>/<app>/`. iMBrace
+itself tries each app in its sandbox and sends it to iMBrace Cloud once the organization's Super Admin approves it:
+the person never deploys to the sandbox, and never connects `imbrace-sandbox` for vibe code. If they ask about vibe
+code while only `imbrace-sandbox` is connected, tell them it runs on iMBrace Cloud and ask them to connect it.
+
+The tools act as the person who signed in and see only that organization's apps:
+
+- `listVibeWorkspaces` first. When it lists workspaces, an app is built for one of them: ask which one, and
+  `getVibeWorkspace` gives its app key, virtual boards and the requests waiting for approval. When
+  `workspaces_supported` is false, iMBrace Cloud has no workspaces yet and an app is built and deployed on its own.
+- `listVibeApps` and `getVibeApp`: the deployed apps, the address each is served at, their API functions and build
+  status. Give the person the `url` the tool returns, never an address built by hand.
+- `getVibeAppLogs`: why a page or an API route fails. A function that has no running pod starts on its first
+  request: when the logs are empty, ask the person to open the app once, then read them again.
+- `deleteVibeApp` only when the person asked to delete that app, after they confirmed its name.
+- These tools do not build or deploy an app. Building one needs a coding agent with the iMBrace developer tools
+  (the `imbrace-developer` plugin); say so instead of improvising the steps. Approvals (workspaces, virtual boards,
+  releases) belong to the Super Admin in the iMBrace dashboard: say what waits and where, never approve anything
+  yourself.
 
 ## Long answers
 
