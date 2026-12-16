@@ -1,0 +1,25 @@
+{
+  "name": "imbrace-developer-tools",
+  "owner": {
+    "name": "iMBrace Inc",
+    "url": "https://engineer.imbrace.co"
+  },
+  "description": "Official iMBrace plugins for building on the iMBrace platform with AI coding agents.",
+  "version": "1.0.6",
+  "plugins": [
+    {
+      "name": "imbrace",
+      "source": "./plugins/imbrace",
+      "description": "Work with your iMBrace organization from Claude: CRM boards, contacts, conversations, workflows and AI agents over the hosted MCP server.",
+      "category": "productivity",
+      "keywords": ["imbrace", "mcp", "crm", "conversations", "ai-agents", "workflows"]
+    },
+    {
+      "name": "imbrace-developer",
+      "source": "./plugins/imbrace-developer",
+      "description": "Build on iMBrace: SDK (TypeScript/Python), hosted MCP server, CLI, AI agents, workflows, and CRM boards.",
+      "category": "development",
+      "keywords": ["imbrace", "mcp", "sdk", "cli", "crm", "ai-agents", "workflows"]
+    }
+  ]
+}
