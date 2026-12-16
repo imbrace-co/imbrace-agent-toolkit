@@ -51,6 +51,31 @@ qwen extensions install https://github.com/imbrace-co/imbrace-agent-toolkit:imbr
 browser and pick the organization and access; `/mcp` shows the server connected with its tools. Update:
 `qwen extensions update imbrace`. Remove: `qwen extensions uninstall imbrace`.
 
+## CodeBuddy Code
+
+CodeBuddy Code reads this marketplace from `.codebuddy-plugin/marketplace.json`:
+
+```bash
+codebuddy plugin marketplace add imbrace-co/imbrace-agent-toolkit
+codebuddy plugin install imbrace@imbrace-developer-tools
+```
+
+Or inside a session: `/plugin marketplace add imbrace-co/imbrace-agent-toolkit`, then
+`/plugin install imbrace@imbrace-developer-tools` and `/reload-plugins`. The plugin brings the `imbrace` MCP server
+(iMBrace Cloud) and its skill; sign in to the server from `/mcp` when CodeBuddy asks.
+
+## Kimi Code
+
+Kimi Code installs the `imbrace` plugin from `kimi.plugin.json` at the root of this repository (the latest release):
+
+```
+/plugins install https://github.com/imbrace-co/imbrace-agent-toolkit
+/reload
+/mcp-config login imbrace
+```
+
+The last command opens the iMBrace sign-in in the browser; pick the organization and access.
+
 ## ChatGPT and Codex
 
 The same skills are packaged for the OpenAI plugin directory as **iMBrace Developer** (listing coming later; the
@@ -59,7 +84,9 @@ link will be added here).
 ## What's inside
 
 ```
-.claude-plugin/marketplace.json      marketplace "imbrace-developer-tools"
+.claude-plugin/marketplace.json      marketplace "imbrace-developer-tools" (Claude Code, Qwen Code)
+.codebuddy-plugin/marketplace.json   the same marketplace for CodeBuddy Code
+kimi.plugin.json                     the imbrace plugin for Kimi Code
 plugins/imbrace/                     plugin for the Claude plugin directory: MCP server + one skill
 plugins/imbrace-developer/
   .claude-plugin/plugin.json         plugin manifest (version, listing fields)

@@ -1,0 +1,23 @@
+{
+  "name": "imbrace",
+  "version": "1.2.4",
+  "description": "Work with your iMBrace organization from Kimi Code: CRM data boards, contacts, conversations, workflows, AI agents and vibe-code apps, through the iMBrace Cloud hosted MCP server with your own sign-in.",
+  "author": {
+    "name": "iMBrace Inc"
+  },
+  "homepage": "https://engineer.imbrace.co",
+  "license": "MIT",
+  "keywords": ["imbrace", "mcp", "crm", "conversations", "ai-agents", "workflows"],
+  "skills": "./plugins/imbrace/skills/",
+  "mcpServers": {
+    "imbrace": {
+      "url": "https://app-gatewayv2.imbrace.co/mcp"
+    }
+  },
+  "interface": {
+    "displayName": "iMBrace",
+    "shortDescription": "Your iMBrace organization: CRM boards, contacts, conversations, workflows and AI agents.",
+    "developerName": "iMBrace Inc",
+    "websiteURL": "https://engineer.imbrace.co"
+  }
+}

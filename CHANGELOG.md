@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.6
+
+- CodeBuddy Code: `.codebuddy-plugin/marketplace.json` lists the same two plugins as the Claude marketplace
+  (`codebuddy plugin marketplace add imbrace-co/imbrace-agent-toolkit`, then `install imbrace@imbrace-developer-tools`).
+  CodeBuddy reads each plugin's `.claude-plugin/plugin.json` and `.mcp.json` as they are.
+- Kimi Code: `kimi.plugin.json` at the repository root installs the `imbrace` plugin (its skill from
+  `plugins/imbrace/skills/` and the `imbrace` MCP server, iMBrace Cloud) with
+  `/plugins install https://github.com/imbrace-co/imbrace-agent-toolkit`, then `/mcp-config login imbrace`. Kimi Code
+  installs from a repository root only and does not read `.claude-plugin`.
+- The `imbrace` plugin folder is unchanged (1.2.4, as in the Claude plugin directory).
+
 ## 1.0.5
 
 - Qwen Code: the marketplace entries of `imbrace` and `imbrace-developer` declare the hosted MCP server
