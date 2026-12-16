@@ -39,6 +39,18 @@ mobile instead of Claude Code: add iMBrace as a
 
 Update: `claude plugin marketplace update imbrace-developer-tools`. Remove: `claude plugin uninstall imbrace-developer`.
 
+## Qwen Code
+
+Qwen Code installs the plugins from this marketplace directly:
+
+```bash
+qwen extensions install https://github.com/imbrace-co/imbrace-agent-toolkit:imbrace
+```
+
+(`:imbrace-developer` for the developer plugin.) Then, inside a session, run `/mcp auth imbrace`, sign in in the
+browser and pick the organization and access; `/mcp` shows the server connected with its tools. Update:
+`qwen extensions update imbrace`. Remove: `qwen extensions uninstall imbrace`.
+
 ## ChatGPT and Codex
 
 The same skills are packaged for the OpenAI plugin directory as **iMBrace Developer** (listing coming later; the

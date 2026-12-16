@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.5
+
+- Qwen Code: the marketplace entries of `imbrace` and `imbrace-developer` declare the hosted MCP server
+  (`mcpServers`, the same server as each plugin's `.mcp.json`). Qwen Code reads servers from the marketplace entry or
+  `plugin.json` only, so before this an install brought the skills without the MCP server. Install with
+  `qwen extensions install https://github.com/imbrace-co/imbrace-agent-toolkit:imbrace`, then `/mcp auth imbrace`.
+- The `imbrace` plugin folder is unchanged (1.2.4, as in the Claude plugin directory).
+
 ## imbrace plugin 1.2.4
 
 - The plugin README names no web address the live version lacks (the directory refuses an update that adds one).

@@ -7,12 +7,18 @@
   },
   "metadata": {
     "description": "Official iMBrace plugins for building on the iMBrace platform with AI coding agents.",
-    "version": "1.0.4"
+    "version": "1.0.5"
   },
   "plugins": [
     {
       "name": "imbrace",
       "source": "./plugins/imbrace",
+      "mcpServers": {
+        "imbrace": {
+          "type": "http",
+          "url": "https://app-gatewayv2.imbrace.co/mcp"
+        }
+      },
       "description": "Work with your iMBrace organization from Claude: CRM boards, contacts, conversations, workflows and AI agents over the hosted MCP server.",
       "category": "productivity",
       "keywords": ["imbrace", "mcp", "crm", "conversations", "ai-agents", "workflows"]
@@ -20,6 +26,12 @@
     {
       "name": "imbrace-developer",
       "source": "./plugins/imbrace-developer",
+      "mcpServers": {
+        "imbrace": {
+          "type": "http",
+          "url": "https://app-gatewayv2.imbrace.co/mcp"
+        }
+      },
       "description": "Build on iMBrace: SDK (TypeScript/Python), hosted MCP server, CLI, AI agents, workflows, and CRM boards.",
       "category": "development",
       "keywords": ["imbrace", "mcp", "sdk", "cli", "crm", "ai-agents", "workflows"]
