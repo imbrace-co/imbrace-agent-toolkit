@@ -3,6 +3,7 @@
 //   imbrace-claude-marketplace-v<version>.zip    the marketplace repo (Claude Code)
 //   imbrace-openai-skills-only-v<version>.zip    skills-only plugin (OpenAI / Codex)
 //   imbrace-openai-mcp-v<version>.zip            MCP + skills plugin for the OpenAI plugin directory (ChatGPT)
+//   imbrace-qoder-v<imbrace version>.zip         the imbrace plugin for the Qoder marketplace
 // and checks the limits each target enforces. No dependencies: Node 20.15+.
 
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, rmSync } from "node:fs";
@@ -116,6 +117,30 @@ for (const f of [
 }
 check(existsRel(PLUGIN, ui.logo) && existsRel(PLUGIN, ui.composerIcon), "logo / composerIcon file missing");
 
+// Qoder marketplace (docs.qoder.com/developers/plugins/specification, /publishing/overview): the `imbrace` plugin
+// with a Qoder manifest and README; the MCP server is the one the Claude plugin declares, written with `url` only.
+const IMBRACE = join(ROOT, "plugins", "imbrace");
+const QODER = join(ROOT, "qoder");
+const qoderManifest = readJson(join(QODER, "plugin.json"));
+const imbraceManifest = readJson(join(IMBRACE, ".claude-plugin", "plugin.json"));
+const imbraceMcp = readJson(join(IMBRACE, ".mcp.json"));
+const qoderMcp = {
+  mcpServers: Object.fromEntries(Object.entries(imbraceMcp.mcpServers).map(([name, s]) => [name, { url: s.url }])),
+};
+{
+  const m = qoderManifest;
+  check(m.name === imbraceManifest.name && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(m.name), "qoder: name must be kebab-case and equal the imbrace plugin name");
+  check(m.version === imbraceManifest.version, `qoder/plugin.json version ${m.version} != plugins/imbrace ${imbraceManifest.version}`);
+  check(m.description && m.descriptionZh, "qoder: description and descriptionZh required");
+  check(m.displayName && m.displayName.length <= 160, "qoder: displayName missing or > 160");
+  check(!("mcpServers" in m), "qoder: the MCP server comes from .mcp.json, not the manifest");
+  const servers = Object.values(qoderMcp.mcpServers);
+  check(servers.length === 1 && servers[0].url === "https://app-gatewayv2.imbrace.co/mcp", "qoder: one MCP server, iMBrace Cloud");
+  for (const f of [join(QODER, "plugin.json"), join(QODER, "README.md")]) {
+    check(!/api_[A-Za-z0-9]{16,}/.test(readFileSync(f, "utf8")), `${relative(ROOT, f).split(sep).join(posix.sep)}: looks like a real API key`);
+  }
+}
+
 if (errors.length) {
   console.error("Package checks failed:\n  - " + errors.join("\n  - "));
   process.exit(1);
@@ -219,7 +244,28 @@ const openaiMcpEntries = [
 const openaiMcpZip = join(DIST, `imbrace-openai-mcp-v${version}.zip`);
 writeFileSync(openaiMcpZip, zip(openaiMcpEntries));
 
-for (const [file, entries] of [[claudeZip, claudeEntries], [openaiZip, openaiEntries], [openaiMcpZip, openaiMcpEntries]]) {
+// 4. Qoder plugin: `.qoder-plugin/plugin.json` directly at the archive root (no wrapper folder), `.mcp.json`, the
+// skill, the icon and the Qoder README. No `.claude-plugin`, so Qoder reads one manifest only. Limit 20 MB.
+const qoderEntries = [
+  { path: ".qoder-plugin/plugin.json", data: JSON.stringify(qoderManifest, null, 2) + "\n" },
+  { path: ".mcp.json", data: JSON.stringify(qoderMcp, null, 2) + "\n" },
+  { path: "README.md", data: readFileSync(join(QODER, "README.md")) },
+  ...walk(IMBRACE, (rel, name) => skipLocal(rel, name) || [".claude-plugin", ".mcp.json", "README.md"].includes(name))
+    .map((f) => ({ path: toPosix(relative(IMBRACE, f)), data: readFileSync(f) })),
+];
+const qoderZip = join(DIST, `imbrace-qoder-v${qoderManifest.version}.zip`);
+const qoderBytes = zip(qoderEntries);
+if (qoderBytes.length > 20 * 1024 * 1024) {
+  console.error(`Package checks failed:\n  - qoder: ZIP is ${qoderBytes.length} bytes, over 20 MB`);
+  process.exit(1);
+}
+if (!qoderEntries.some((e) => /^skills\/[^/]+\/SKILL\.md$/.test(e.path))) {
+  console.error("Package checks failed:\n  - qoder: no skills/<name>/SKILL.md in the ZIP");
+  process.exit(1);
+}
+writeFileSync(qoderZip, qoderBytes);
+
+for (const [file, entries] of [[claudeZip, claudeEntries], [openaiZip, openaiEntries], [openaiMcpZip, openaiMcpEntries], [qoderZip, qoderEntries]]) {
   console.log(`${relative(ROOT, file)}  (${entries.length} files)`);
   for (const e of entries) console.log("   " + e.path);
 }

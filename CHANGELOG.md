@@ -1,5 +1,12 @@
 # Changelog
 
+## Qoder package (imbrace plugin 1.2.4)
+
+- `scripts/package.mjs` also builds `dist/imbrace-qoder-v<version>.zip` for the Qoder marketplace: `.qoder-plugin/plugin.json`
+  (from `qoder/plugin.json`, with a Chinese description) at the archive root, the `imbrace` MCP server (iMBrace Cloud,
+  `url` only), a Qoder README, the icon and the skill. Checks: version equals `plugins/imbrace`, one Cloud server, no
+  key, under 20 MB. Submission steps, listing text and the self-test report template: `docs/qoder-submission.md`.
+
 ## 1.0.6
 
 - CodeBuddy Code: `.codebuddy-plugin/marketplace.json` lists the same two plugins as the Claude marketplace

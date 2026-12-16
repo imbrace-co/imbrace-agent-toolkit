@@ -1,0 +1,11 @@
+{
+  "name": "imbrace",
+  "displayName": "iMBrace",
+  "version": "1.2.4",
+  "description": "Work with your iMBrace organization from Qoder: CRM data boards and records, contacts, conversations, workflows, AI agents and vibe-code apps, through the iMBrace Cloud hosted MCP server with your own OAuth sign-in, plus a skill with the rules for using the tools safely.",
+  "descriptionZh": "在 Qoder 中操作你的 iMBrace 组织：CRM 数据看板与记录、联系人、会话、工作流、AI 智能体和 vibe-code 应用。通过 iMBrace Cloud 托管的 MCP 服务器连接，使用你自己的 OAuth 登录，并附带一个说明如何安全使用这些工具的技能。",
+  "author": {
+    "name": "iMBrace Inc"
+  },
+  "keywords": ["imbrace", "mcp", "crm", "conversations", "ai-agents", "workflows"]
+}
