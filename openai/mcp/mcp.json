@@ -3,7 +3,7 @@
   "mcpServers": {
     "imbrace": {
       "type": "streamable-http",
-      "url": "https://app-gatewayv2.imbrace.co/mcp",
+      "url": "https://cloud.imbrace.co/api/mcp",
       "extensions": {
         "com.openai": {
           "auth": {

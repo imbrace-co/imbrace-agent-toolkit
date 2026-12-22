@@ -33,17 +33,19 @@
 - [ ] Link install instructions from engineer.imbrace.co (all locales).
 - [ ] Optional: submit to Anthropic's plugin directory (`claude plugin validate --profile directory` already passes).
 
-## OpenAI plugin directory (MCP + skills, ChatGPT)
+## OpenAI plugin directory (MCP, ChatGPT)
 
-Package: `dist/imbrace-openai-mcp-v<version>.zip` from `openai/mcp/`. One listing, one MCP URL (production
-`https://app-gatewayv2.imbrace.co/mcp`); changing the URL later needs OpenAI support. Docs:
+Package: `dist/imbrace-openai-mcp-v<version>.zip` from `openai/mcp/`, no skills, with its own version. One listing,
+one MCP URL (iMBrace Cloud `https://cloud.imbrace.co/api/mcp`); changing the URL later makes every user sign in again. If the upload answers
+`archive_plugin_files_missing`, build with `OPENAI_MCP_WITH_SKILL=1`, which adds the `imbrace` skill. Docs:
 developers.openai.com/apps-sdk/deploy/submission, /apps-sdk/app-submission-guidelines, /plugins/deploy/submission-errors.
 
 - [ ] Publisher: individual or business verification on the OpenAI organization (Settings → Organization → General);
       the listing shows that identity as developer. Submitter is owner or has Apps Management Write.
 - [ ] platform.openai.com/plugins → Upload new or existing plugin → upload the ZIP → fix metadata / skills checks.
 - [ ] MCP: connect the server → domain verification: put the token from the portal in the production gateway's
-      `OPENAI_APPS_CHALLENGE` (served as plain text at `/.well-known/openai-apps-challenge`) → Verify → OAuth (DCR)
+      `OPENAI_APPS_CHALLENGE` (served as plain text at `https://cloud.imbrace.co/.well-known/openai-apps-challenge`, the
+      host root, so the proxy must send that path to the gateway) → Verify → OAuth (DCR)
       → tool scan passes. Every tool already sets `readOnlyHint` / `destructiveHint` / `openWorldHint`.
 - [ ] Review details (dashboard, not the ZIP): a production reviewer account that signs in with a password (no MFA,
       no email code), in an organization with sample data, `mcp_access` and a working chat model; demo video URL.
