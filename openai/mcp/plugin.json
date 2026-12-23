@@ -10,13 +10,20 @@
   "homepage": "https://engineer.imbrace.co/mcp/overview/",
   "repository": "https://github.com/imbrace-co/imbrace-agent-toolkit",
   "license": "MIT",
-  "keywords": ["imbrace", "crm", "data-boards", "workflows", "ai-agents", "customer-engagement"],
+  "keywords": [
+    "imbrace",
+    "crm",
+    "data-boards",
+    "workflows",
+    "ai-agents",
+    "customer-engagement"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "iMBrace",
         "shortDescription": "Your CRM, workflows and agents",
-        "longDescription": "Connect ChatGPT to your iMBrace organization, the customer-engagement platform for CRM data boards, conversations, workflows and AI agents.\n\nSign in with your iMBrace account, pick the organization, and choose what ChatGPT may do: read only, or also create and change, or also delete. ChatGPT then works with that organization's data, with your own permissions:\n\n- Data boards: list boards and fields, search, read, add and update records.\n- Document models (DocIQ): read and manage document schemas and categories.\n- Contacts and conversations: find contacts, read conversation history, reply and assign.\n- Channels: list and manage the messaging channels your organization has connected.\n- Workflows (FlowOps): list workflows and their runs, create and edit drafts, publish them, and turn them on or off. ChatGPT does not run a workflow itself.\n- AI agents (AgentIQ): list, create, update and delete agents. ChatGPT does not run an agent.\n- CommsIQ: see which emails, chats and meetings were processed and what was found in them.\n- Vibe Coding: deploy a small web app from its source files, update it, read its logs, and delete it. A deployed app is served at a public address: anyone with the link can open it.\n\nAccess is limited to the organizations your iMBrace account belongs to, and to what your organization's plan includes. Documentation: https://engineer.imbrace.co/mcp/overview/",
+        "longDescription": "Connect ChatGPT to your iMBrace organization, the customer-engagement platform for CRM data boards, conversations, workflows and AI agents.\n\nSign in with your iMBrace account, pick the organization, and choose what ChatGPT may do: read only, or also create and change, or also delete. ChatGPT then works with that organization's data, with your own permissions:\n\n- Data boards: list boards and fields, search, read, add and update records.\n- Document models (DocIQ): read and manage document schemas and categories.\n- Contacts and conversations: find contacts, read conversation history, reply and assign.\n- Channels: list and manage the messaging channels your organization has connected.\n- Workflows (FlowOps): list workflows and their runs, create and edit drafts, publish them (needs the delete permission, because it replaces the live version), and turn them on or off. ChatGPT does not run a workflow itself. A workflow that is on runs on its own triggers and can send data to the outside services set up in it.\n- AI agents (AgentIQ): list, create, update and delete agents. ChatGPT does not run an agent.\n- CommsIQ: see which emails, chats and meetings were processed and what was found in them.\n- Vibe Coding: deploy a small web app from its source files, update it, read its logs, and delete it. A deployed app is served at a public address: anyone with the link can open it.\n\nAccess is limited to the organizations your iMBrace account belongs to, and to what your organization's plan includes. Documentation: https://engineer.imbrace.co/mcp/overview/",
         "developerName": "iMBrace Inc",
         "category": "Business & Operations",
         "capabilities": [
@@ -25,7 +32,8 @@
           "Find contacts and read conversations",
           "Create and edit workflows, and see their runs",
           "Create and update AI agents",
-          "See what CommsIQ found in emails, chats and meetings"
+          "See what CommsIQ found in emails, chats and meetings",
+          "Deploy small web apps and read their logs"
         ],
         "defaultPrompt": [
           "What data boards do I have in iMBrace?",
@@ -68,10 +76,10 @@
               "expected_behavior": "Lists the organization's AI agents (custom agents and built-in helper agents) with a short description of each. getBuiltinAssistant is called only for built-in agents, whose description is not in the list."
             },
             {
-              "description": "Find users of the organization",
-              "prompt": "Who are the members of my iMBrace organization and what are their roles?",
-              "tools_triggered": "listAllUsers",
-              "expected_behavior": "Lists the organization's members with display name, email and role (owner, admin or user), without data from other organizations."
+              "description": "Deploy a small web app",
+              "prompt": "Build a one-page site that says Hello from ChatGPT and deploy it to iMBrace under the name hello-chatgpt. Give me its address.",
+              "tools_triggered": "deployVibeApp, getVibeApp",
+              "expected_behavior": "Writes one HTML file, deploys it with deployVibeApp and returns the app's public address on cloud.imbrace.co, where the page opens. Deploying again under the same name replaces the app."
             }
           ],
           "negative": [
@@ -93,7 +101,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "First release: connect ChatGPT to your iMBrace organization with OAuth sign-in and an organization picker. Read and update CRM data boards, document models, contacts and conversations, create and edit workflows, create AI agents and ask them questions (they ask for approval before they change data), and see CommsIQ results and vibe-code apps."
+        "release_notes": "Connects to iMBrace Cloud at https://cloud.imbrace.co/api/mcp. Changes after the review of 0.3.9: the tools that ran an AI agent (askAgent, respondToAgentApproval) are removed, so ChatGPT manages agents but does not run one; renameConversation and other updates are now marked destructive; the listPieces description no longer mentions paging or search it does not have. Tools that sent email to any address, and those reaching ClickUp, Gmail or Google Workspace, are removed. The developer skills are removed: this is an MCP-only plugin. New: deploy a small web app to iMBrace and read its logs."
       }
     }
   }
