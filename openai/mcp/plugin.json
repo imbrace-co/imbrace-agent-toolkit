@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "imbrace",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Work with your iMBrace organization from ChatGPT: CRM data boards, document models, contacts and conversations, channels, workflows (FlowOps), AI agents (AgentIQ), CommsIQ and vibe-code apps, with your own iMBrace sign-in.",
   "author": {
     "name": "iMBrace Inc",
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "iMBrace",
         "shortDescription": "Your CRM, workflows and agents",
-        "longDescription": "Connect ChatGPT to your iMBrace organization, the customer-engagement platform for CRM data boards, conversations, workflows and AI agents.\n\nSign in with your iMBrace account, pick the organization, and choose what ChatGPT may do: read only, or also create and change, or also delete. ChatGPT then works with that organization's data, with your own permissions:\n\n- Data boards: list boards and fields, search, read, add and update records.\n- Document models (DocIQ): read and manage document schemas and categories.\n- Contacts and conversations: find contacts, read conversation history, reply and assign.\n- Channels: list and manage the messaging channels your organization has connected.\n- Workflows (FlowOps): list workflows and their runs, create and edit drafts, publish them, and turn them on or off. ChatGPT does not run a workflow itself.\n- AI agents (AgentIQ): list, create, update and delete agents. ChatGPT does not run an agent.\n- CommsIQ: see which emails, chats and meetings were processed and what was found in them.\n- Vibe Coding: list your organization's apps, read their logs, and delete an app. ChatGPT does not build or deploy apps.\n\nAccess is limited to the organizations your iMBrace account belongs to, and to what your organization's plan includes. Documentation: https://engineer.imbrace.co/mcp/overview/",
+        "longDescription": "Connect ChatGPT to your iMBrace organization, the customer-engagement platform for CRM data boards, conversations, workflows and AI agents.\n\nSign in with your iMBrace account, pick the organization, and choose what ChatGPT may do: read only, or also create and change, or also delete. ChatGPT then works with that organization's data, with your own permissions:\n\n- Data boards: list boards and fields, search, read, add and update records.\n- Document models (DocIQ): read and manage document schemas and categories.\n- Contacts and conversations: find contacts, read conversation history, reply and assign.\n- Channels: list and manage the messaging channels your organization has connected.\n- Workflows (FlowOps): list workflows and their runs, create and edit drafts, publish them, and turn them on or off. ChatGPT does not run a workflow itself.\n- AI agents (AgentIQ): list, create, update and delete agents. ChatGPT does not run an agent.\n- CommsIQ: see which emails, chats and meetings were processed and what was found in them.\n- Vibe Coding: deploy a small web app from its source files, update it, read its logs, and delete it. A deployed app is served at a public address: anyone with the link can open it.\n\nAccess is limited to the organizations your iMBrace account belongs to, and to what your organization's plan includes. Documentation: https://engineer.imbrace.co/mcp/overview/",
         "developerName": "iMBrace Inc",
         "category": "Business & Operations",
         "capabilities": [
