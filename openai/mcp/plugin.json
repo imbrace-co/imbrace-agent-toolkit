@@ -101,7 +101,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Connects to iMBrace Cloud at https://cloud.imbrace.co/api/mcp. Changes after the review of 0.3.9: the tools that ran an AI agent (askAgent, respondToAgentApproval) are removed, so ChatGPT manages agents but does not run one; renameConversation and other updates are now marked destructive; the listPieces description no longer mentions paging or search it does not have. Tools that sent email to any address, and those reaching ClickUp, Gmail or Google Workspace, are removed. The developer skills are removed: this is an MCP-only plugin. New: deploy a small web app to iMBrace and read its logs."
+        "release_notes": "Connects to iMBrace Cloud at https://cloud.imbrace.co/api/mcp. Changes after the review of 0.3.9: the tools that ran an AI agent (askAgent, respondToAgentApproval) are removed, so ChatGPT manages agents but does not run one; renameConversation and other updates are now marked destructive; the listPieces description now matches what the tool does. Tools that sent email to any address, and those reaching ClickUp, Gmail or Google Workspace, are removed. The developer skills are removed: this is an MCP-only plugin. New: deploy a small web app to iMBrace and read its logs."
       }
     }
   }
