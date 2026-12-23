@@ -2,7 +2,8 @@
 // Builds the release packages into dist/:
 //   imbrace-claude-marketplace-v<version>.zip    the marketplace repo (Claude Code)
 //   imbrace-openai-skills-only-v<version>.zip    skills-only plugin (OpenAI / Codex)
-//   imbrace-openai-mcp-v<version>.zip            MCP + skills plugin for the OpenAI plugin directory (ChatGPT)
+//   imbrace-openai-mcp-v<openai/mcp version>.zip MCP plugin for the OpenAI plugin directory (ChatGPT), no skills
+//     (OPENAI_MCP_WITH_SKILL=1 adds the imbrace skill, in case the upload answers archive_plugin_files_missing)
 //   imbrace-qoder-v<imbrace version>.zip         the imbrace plugin for the Qoder marketplace
 // and checks the limits each target enforces. No dependencies: Node 20.15+.
 
@@ -12,6 +13,7 @@ import { deflateRawSync, crc32 } from "node:zlib";
 
 const ROOT = join(import.meta.dirname, "..");
 const PLUGIN = join(ROOT, "plugins", "imbrace-developer");
+const IMBRACE = join(ROOT, "plugins", "imbrace");
 const DIST = join(ROOT, "dist");
 
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
@@ -47,7 +49,8 @@ const OPENAI_CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Bus
   const m = openaiMcpManifest;
   const oa = m.extensions?.["com.openai"] ?? {};
   const mi = oa.interface ?? {};
-  check(m.version === version, `openai/mcp/plugin.json version ${m.version} != ${version}`);
+  // Its own version: this listing is released apart from the developer plugin, and every upload must change it.
+  check(/^\d+\.\d+\.\d+$/.test(m.version ?? ""), `openai/mcp/plugin.json version ${m.version} is not x.y.z`);
   check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(m.name) && m.name.length <= 64, "openai/mcp: name lowercase, single hyphens, <= 64");
   check(m.description && m.description.length <= 1024, "openai/mcp: description missing or > 1024");
   for (const [field, max] of [["displayName", 30], ["shortDescription", 30], ["longDescription", 4000], ["developerName", 80]]) {
@@ -63,7 +66,7 @@ const OPENAI_CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Bus
     check(mi[url]?.startsWith("https://"), `openai/mcp: interface.${url} required and https`);
   }
   check(/^#[0-9A-Fa-f]{6}$/.test(mi.brandColor ?? ""), "openai/mcp: brandColor #RRGGBB");
-  check(existsRel(PLUGIN, mi.logo) && existsRel(PLUGIN, mi.composerIcon), "openai/mcp: logo / composerIcon file missing");
+  check(existsRel(IMBRACE, mi.logo) && existsRel(IMBRACE, mi.composerIcon), "openai/mcp: logo / composerIcon file missing");
   const tc = oa.review?.test_cases ?? {};
   check((tc.positive ?? []).length === 5 && tc.positive.every((c) => c.description && c.prompt && c.tools_triggered && c.expected_behavior),
     "openai/mcp: exactly 5 positive test cases with description, prompt, tools_triggered, expected_behavior");
@@ -74,7 +77,7 @@ const OPENAI_CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Bus
   const servers = Object.values(openaiMcpConfig.mcpServers ?? {});
   check(servers.length === 1, "openai/mcp: exactly one MCP server");
   for (const s of servers) {
-    check(s.type === "streamable-http" && s.url === "https://app-gatewayv2.imbrace.co/mcp", "openai/mcp: production streamable-http URL");
+    check(s.type === "streamable-http" && s.url === "https://cloud.imbrace.co/api/mcp", "openai/mcp: production streamable-http URL");
     check(!s.headers || Object.keys(s.headers).length === 0, "openai/mcp: no server headers (public submission rejects them)");
     const auth = s.extensions?.["com.openai"]?.auth ?? {};
     const client = auth.client ?? {};
@@ -119,7 +122,6 @@ check(existsRel(PLUGIN, ui.logo) && existsRel(PLUGIN, ui.composerIcon), "logo / 
 
 // Qoder marketplace (docs.qoder.com/developers/plugins/specification, /publishing/overview): the `imbrace` plugin
 // with a Qoder manifest and README; the MCP server is the one the Claude plugin declares, written with `url` only.
-const IMBRACE = join(ROOT, "plugins", "imbrace");
 const QODER = join(ROOT, "qoder");
 const qoderManifest = readJson(join(QODER, "plugin.json"));
 const imbraceManifest = readJson(join(IMBRACE, ".claude-plugin", "plugin.json"));
@@ -233,15 +235,16 @@ const openaiEntries = [
 const openaiZip = join(DIST, `imbrace-openai-skills-only-v${version}.zip`);
 writeFileSync(openaiZip, zip(openaiEntries));
 
-// 3. OpenAI MCP plugin: portable layout at the archive root (plugin.json, mcp.json, skills/, assets/).
+// 3. OpenAI MCP plugin: portable layout at the archive root (plugin.json, mcp.json, assets/), the MCP server only.
 // Forward-slash paths only; nothing beside the plugin root.
+const withSkill = process.env.OPENAI_MCP_WITH_SKILL === "1";
 const openaiMcpEntries = [
   { path: "plugin.json", data: JSON.stringify(openaiMcpManifest, null, 2) + "\n" },
   { path: "mcp.json", data: JSON.stringify(openaiMcpConfig, null, 2) + "\n" },
-  ...walk(PLUGIN, (rel, name) => skipLocal(rel, name) || [".claude-plugin", ".mcp.json", "README.md"].includes(name))
-    .map((f) => ({ path: toPosix(relative(PLUGIN, f)), data: readFileSync(f) })),
+  ...["assets", ...(withSkill ? ["skills"] : [])].flatMap((dir) => walk(join(IMBRACE, dir), skipLocal))
+    .map((f) => ({ path: toPosix(relative(IMBRACE, f)), data: readFileSync(f) })),
 ];
-const openaiMcpZip = join(DIST, `imbrace-openai-mcp-v${version}.zip`);
+const openaiMcpZip = join(DIST, `imbrace-openai-mcp-v${openaiMcpManifest.version}${withSkill ? "-with-skill" : ""}.zip`);
 writeFileSync(openaiMcpZip, zip(openaiMcpEntries));
 
 // 4. Qoder plugin: `.qoder-plugin/plugin.json` directly at the archive root (no wrapper folder), `.mcp.json`, the

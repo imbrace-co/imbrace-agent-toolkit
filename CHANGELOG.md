@@ -1,5 +1,11 @@
 # Changelog
 
+## OpenAI MCP package 1.1.0
+
+- The ChatGPT package connects to iMBrace Cloud at `https://cloud.imbrace.co/api/mcp`, carries the MCP server only (no skills), uses the
+  new iMBrace icon and has its own version, apart from the developer plugin.
+- Its description covers DocIQ, channels, CommsIQ, vibe-code apps, and creating workflows and AI agents.
+
 ## Qoder package (imbrace plugin 1.2.4)
 
 - `scripts/package.mjs` also builds `dist/imbrace-qoder-v<version>.zip` for the Qoder marketplace: `.qoder-plugin/plugin.json`

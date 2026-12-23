@@ -3,7 +3,7 @@
   "mcpServers": {
     "imbrace": {
       "type": "streamable-http",
-      "url": "https://app-gatewayv2.imbrace.co/mcp",
+      "url": "https://cloud.imbrace.co/api/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
@@ -11,9 +11,20 @@
             "authorizationUrl": "https://auth.imbrace.co/authorize",
             "tokenUrl": "https://auth.imbrace.co/token",
             "registrationUrl": "https://auth.imbrace.co/register",
-            "baseScopes": ["imbrace.read", "imbrace.write", "imbrace.delete"],
-            "defaultScopes": ["imbrace.read", "imbrace.write", "imbrace.delete"],
-            "client": { "mode": "dcr" }
+            "resource": "https://cloud.imbrace.co/api/mcp",
+            "baseScopes": [
+              "imbrace.read",
+              "imbrace.write",
+              "imbrace.delete"
+            ],
+            "defaultScopes": [
+              "imbrace.read",
+              "imbrace.write",
+              "imbrace.delete"
+            ],
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }
