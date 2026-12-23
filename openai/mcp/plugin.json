@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "imbrace-cloud",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Work with your iMBrace organization from ChatGPT: CRM data boards, document models, contacts and conversations, channels, workflows (FlowOps), AI agents (AgentIQ), CommsIQ and vibe-code apps, with your own iMBrace sign-in.",
   "author": {
     "name": "iMBrace Inc",
@@ -101,7 +101,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "First release at https://cloud.imbrace.co/api/mcp. It replaces our earlier submission, iMBrace 0.3.9 at another address, which was never published. Changes made after that review: the tools that ran an AI agent (askAgent, respondToAgentApproval) are removed, so ChatGPT manages agents but does not run one; renameConversation and other updates are now marked destructive; the listPieces description now matches what the tool does. Tools that sent email to any address, and those reaching ClickUp, Gmail or Google Workspace, are removed. The developer skills are removed: this is an MCP-only plugin. New: deploy a small web app to iMBrace and read its logs."
+        "release_notes": "First release. Connect ChatGPT to your iMBrace Cloud organization: sign in, pick the organization and choose the access. Search and update CRM data boards, read conversations and reply to customers, create and edit workflows, manage AI agents and document models, see CommsIQ results, and deploy small web apps. ChatGPT manages AI agents but does not run them."
       }
     }
   }
