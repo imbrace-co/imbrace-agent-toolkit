@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "imbrace",
+  "name": "imbrace-cloud",
   "version": "1.2.0",
   "description": "Work with your iMBrace organization from ChatGPT: CRM data boards, document models, contacts and conversations, channels, workflows (FlowOps), AI agents (AgentIQ), CommsIQ and vibe-code apps, with your own iMBrace sign-in.",
   "author": {
